@@ -1,23 +1,59 @@
-# Behaviour Record — Trial-linked video acquisition for behavioral experiments
+# Behaviour Record
 
-## Linux
+Grave vídeos de experimentos comportamentais e mantenha cada arquivo associado ao animal, à etapa, ao dia e à tentativa. Use a câmera do computador ou um celular pareado por QR e exporte os registros para análise em ANY-maze, EthoVision XT ou BORIS.
 
-On Ubuntu or Debian with Python 3.10 or newer, install the desktop dependencies and start the recorder from the extracted directory.
+## Idiomas da interface
 
-```sh
-sudo apt install python3-venv ffmpeg zenity xdg-utils
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-.venv/bin/python linux_desktop.py
-```
+Abra **Language** no topo da janela. Escolha entre inglês (EUA), português (Brasil), português (Portugal), espanhol, francês, alemão, italiano, neerlandês, chinês simplificado, japonês, coreano, hindi, árabe, russo, bengali e vietnamita. Cada dispositivo lembra sua escolha.
 
-Use a Chromium-based browser and allow camera access. Keep the terminal open while recording. After saving the last take, press Ctrl+C in the terminal to exit. Study data defaults to ~/.local/share/behaviour-record (or XDG_DATA_HOME/behaviour-record). Install cloudflared on PATH for the Internet QR. Local recording works without the connector.
+## Instalação no Windows
 
-## Windows
+1. Instale o [Python 3.13 de 64 bits](https://www.python.org/downloads/windows/) com o inicializador `py` e confira se o Microsoft Edge está instalado.
+2. Na página principal do repositório, clique em **Code → Download ZIP**. Extraia a pasta inteira. Abra a pasta que contém `desktop.py` e `requirements.txt`.
+3. Na barra de endereço dessa pasta no Explorador, digite `powershell` e pressione Enter. Execute as três linhas abaixo, uma por vez.
 
-Close the previous version and double-click **Behaviour Record 0.15.exe**. Keep the accompanying files in the application folder. The recorder opens a dedicated Microsoft Edge window and uses the existing local plan.
+   ```powershell
+   py -3.13 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   .\.venv\Scripts\python.exe desktop.py
+   ```
 
-Use **Language** to choose from 16 options. Select **Português (Portugal)** for European Portuguese or **Português (Brasil)** for Brazilian Portuguese. Your choice applies to the interface, assay catalogue and video labels. English uses the United States flag. Arabic uses a right-to-left layout. Each device remembers its choice.
+4. Autorize a câmera quando o Edge abrir. Nas próximas sessões, execute apenas a última linha na mesma pasta.
+5. Para conversão de vídeos e exportação ao BORIS, instale FFmpeg e ffprobe com `winget install --id Gyan.FFmpeg -e` e reabra o terminal. Para o QR entre redes diferentes, prepare o conector com `.\.venv\Scripts\python.exe bundle_internet.py work/toolchain` e reinicie o gravador.
+
+Se você recebeu o pacote portátil Windows, extraia a pasta completa e abra **Behaviour Record 0.15.exe**. Mantenha os arquivos auxiliares ao lado do executável.
+
+## Instalação no Linux (Ubuntu ou Debian)
+
+1. Use uma sessão gráfica com navegador baseado em Chromium como padrão. Instale as dependências no terminal.
+
+   ```sh
+   sudo apt update
+   sudo apt install git python3 python3-venv ffmpeg zenity xdg-utils
+   ```
+
+2. Baixe o projeto e entre na pasta.
+
+   ```sh
+   git clone https://github.com/raphaelluizlobo/Behaviour-Record.git
+   cd Behaviour-Record
+   ```
+
+3. Crie o ambiente e instale as bibliotecas.
+
+   ```sh
+   python3 -m venv .venv
+   .venv/bin/python -m pip install -r requirements.txt
+   ```
+
+4. Execute `.venv/bin/python linux_desktop.py`, autorize a câmera e mantenha o terminal aberto durante a coleta. Após salvar a última gravação, pressione **Ctrl+C** para encerrar. Na próxima sessão, volte à pasta e repita esse passo.
+5. Os estudos ficam em `~/.local/share/behaviour-record` por padrão. Para usar o QR entre redes diferentes, instale também [cloudflared](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/) no PATH. A gravação local funciona offline.
+
+A edição Linux é distribuída em código-fonte. A validação da câmera física nessa plataforma está pendente.
+
+## Primeira gravação
+
+Selecione seu idioma, escolha o modo **Simples** e abra **Como usar**. Gere um plano, escolha uma pasta, ative a câmera e grave uma tentativa de teste. Ao parar, confira o nome do arquivo e reproduza o vídeo antes de começar a coleta.
 
 ## Simple and ARRIVE modes
 
