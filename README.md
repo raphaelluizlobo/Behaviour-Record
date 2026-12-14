@@ -51,6 +51,28 @@ Open **Language** at the top of the window. Each device remembers its own select
 
 The Linux edition is distributed as source code. Recording with a physical camera on Linux still awaits validation.
 
+## Install on macOS
+
+1. Install [Homebrew](https://brew.sh/) if needed. In Terminal, install Python and the media and QR pairing tools.
+
+   ```sh
+   brew install python@3.13 ffmpeg cloudflared
+   ```
+
+2. Download **Code → Download ZIP** from GitHub and extract the archive. In Terminal, type `cd ` followed by a space, drag the extracted folder from Finder into Terminal, and press Return.
+3. Create the environment, install the dependencies and launch the recorder.
+
+   ```sh
+   "$(brew --prefix python@3.13)/bin/python3.13" -m venv .venv
+   .venv/bin/python -m pip install -r requirements.txt
+   .venv/bin/python macos_desktop.py
+   ```
+
+4. Allow camera and microphone access in the browser when prompted. Select a video folder in the macOS folder picker and make a short test recording. Study data defaults to `~/Library/Application Support/Behaviour Record`.
+5. Keep Terminal open during recording. After the last video is saved, press **Control-C** to quit. For later sessions, return to the extracted folder and run `.venv/bin/python macos_desktop.py`.
+
+The macOS edition runs from source. Physical camera capture, microphone permissions, Finder integration and phone pairing await end-to-end verification on a Mac.
+
 ## Make your first recording
 
 Choose your language, select **Simple** mode, and open **How to use** for the illustrated tutorial. Generate a plan, choose a video folder, enable the camera, and record a test trial. After stopping, check the filename and play the video before starting your experiment.

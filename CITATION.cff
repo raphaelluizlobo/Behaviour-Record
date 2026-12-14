@@ -6,6 +6,7 @@ version: "0.15"
 authors:
   - given-names: Raphael
     family-names: Lobo
+    orcid: "https://orcid.org/0000-0002-0900-3609"
 repository-code: "https://github.com/raphaelluizlobo/Behaviour-Record"
 keywords:
   - Behavioral neuroscience

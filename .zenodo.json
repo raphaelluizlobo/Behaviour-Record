@@ -4,7 +4,8 @@
   "version": "0.15",
   "creators": [
     {
-      "name": "Lobo, Raphael"
+      "name": "Lobo, Raphael",
+      "orcid": "0000-0002-0900-3609"
     }
   ],
   "description": "Behaviour Record links behavioral research video recordings to animals, stages, days and trials. It supports computer and phone cameras, experimental documentation and exports for downstream analysis. Its optional ARRIVE 2.0 workflow helps researchers record reporting decisions.",

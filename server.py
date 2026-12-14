@@ -12,6 +12,7 @@ import secrets
 import socket
 import subprocess
 import ssl
+import sys
 import threading
 import time
 from functools import lru_cache
@@ -449,7 +450,8 @@ class Handler(BaseHTTPRequestHandler):
                     if os.name == 'nt':
                         os.startfile(str(video_folder()))
                     else:
-                        subprocess.Popen(['xdg-open', str(video_folder())])
+                        opener = '/usr/bin/open' if sys.platform == 'darwin' else 'xdg-open'
+                        subprocess.Popen([opener, str(video_folder())])
                 elif path == '/api/networks':
                     if self.server.discover_lan:
                         local = [f'http://{ip}:{self.server.server_port}/#{TOKEN}' for ip in local_addresses()]

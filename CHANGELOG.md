@@ -9,4 +9,4 @@ Feature inventory for the 0.15 snapshot. Earlier versions introduced some of the
 - Adjust framing and effects, and choose a video output format.
 - Use Simple mode for acquisition or ARRIVE 2.0 mode to document study design, criteria, occurrences and outcome decisions.
 - Export trial tables and prepare schedules or observation files for ANY-maze, EthoVision XT and BORIS.
-- Launch from the Windows executable or run from source on Linux.
+- Launch from the Windows executable or run from source on Linux or macOS. The macOS launcher uses Application Support for study data and the native folder picker for recordings.

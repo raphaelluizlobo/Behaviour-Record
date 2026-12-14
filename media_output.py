@@ -115,6 +115,13 @@ def convert(source, destination, fmt, settings, native_labels=None):
 
 
 def choose_folder():
+    if sys.platform == 'darwin':
+        script = ('try\nreturn POSIX path of (choose folder with prompt "Choose a video folder")'
+                  '\non error number -128\nreturn ""\nend try')
+        result = subprocess.run(['/usr/bin/osascript', '-e', script], check=True,
+                                capture_output=True, text=True)
+        selected = result.stdout.removesuffix('\n')
+        return Path(selected) if selected else None
     if os.name != 'nt':
         result = subprocess.run(['zenity', '--file-selection', '--directory', '--title=Behaviour Record'],
                                 capture_output=True, text=True)

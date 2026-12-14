@@ -7,9 +7,11 @@ import webbrowser
 import server
 
 
-def main():
-    base = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
-    args = server.parse_args(base / "behaviour-record")
+def main(data_dir=None):
+    if data_dir is None:
+        base = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
+        data_dir = base / "behaviour-record"
+    args = server.parse_args(data_dir)
     args.data.mkdir(parents=True, exist_ok=True)
     with (args.data / ".desktop.lock").open("a") as lock:
         try:
