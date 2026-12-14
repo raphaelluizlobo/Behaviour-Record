@@ -1,0 +1,101 @@
+# Behaviour Record — Trial-linked video acquisition for behavioral experiments
+
+## Linux
+
+On Ubuntu or Debian with Python 3.10 or newer, install the desktop dependencies and start the recorder from the extracted directory.
+
+```sh
+sudo apt install python3-venv ffmpeg zenity xdg-utils
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python linux_desktop.py
+```
+
+Use a Chromium-based browser and allow camera access. Keep the terminal open while recording. After saving the last take, press Ctrl+C in the terminal to exit. Study data defaults to ~/.local/share/behaviour-record (or XDG_DATA_HOME/behaviour-record). Install cloudflared on PATH for the Internet QR. Local recording works without the connector.
+
+## Windows
+
+Close the previous version and double-click **Behaviour Record 0.15.exe**. Keep the accompanying files in the application folder. The recorder opens a dedicated Microsoft Edge window and uses the existing local plan.
+
+Use **Language** to choose from 16 options. Select **Português (Portugal)** for European Portuguese or **Português (Brasil)** for Brazilian Portuguese. Your choice applies to the interface, assay catalogue and video labels. English uses the United States flag. Arabic uses a right-to-left layout. Each device remembers its choice.
+
+## Simple and ARRIVE modes
+
+Choose a **Mode** at the top of the window, then open **How to use** beside it. Each step illustrates an action and highlights its control when available. **Previous** and **Next** navigate the tour. Choose **Skip tutorial** or press Escape to return to the recorder. Reopen **How to use** to start again. The examples run locally and keep your experiment data intact.
+
+- **Simple** covers planning, choosing a video folder, setting up a camera or phone, framing, recording, selecting trials and exporting.
+- **ARRIVE 2.0** covers planning, inclusion and exclusion criteria, experimental units, outcome measures, recording, marking a moment, reviewing a take, documenting decisions and downloading the study report.
+
+The mode starts in **Simple** for new installations and existing 0.12 sessions. Choose **ARRIVE 2.0** for the active experimental plan. Both screens share the mode. Switching back to Simple hides the study tools and keeps the saved study.
+
+Inside the ARRIVE bar, open **What is ARRIVE mode?** for an overview of planning, marking a recording and reviewing the results. The explanation is available offline in all 16 interface languages. From there, **How to use** starts the illustrated tutorial. [Official ARRIVE guidelines](https://arriveguidelines.org/arrive-guidelines)
+
+1. Open **Study protocol** in the ARRIVE bar. Select an ARRIVE item, write the study-specific notes and save. All 21 items link to their official explanations. Item 3 records the inclusion and exclusion rules and when they were set. Use **Outcome measure** to enter one measure per line. Once trials exist, use **Group / Experimental unit** to assign each animal. Multiple animals may share an experimental unit. This version assigns one group and one unit per animal in the plan.
+2. During live recording, tap **Mark moment** on the computer or paired phone. Recording continues. The confirmation shows the video time. When filming through the separate native camera application, add marks during playback after uploading the clip.
+3. In **Review**, select a trial and take. Select a marked time to seek the video, then add or edit its note. The player can also mark its current position. For the current take, record each outcome decision, reason and reviewer. An exclusion or missing value needs a reason. Marking a moment leaves all outcome decisions to the reviewer. The report distinguishes pending reviews from confirmed inclusions. A new take requires review again.
+4. **Study report → XLSX** exports the protocol entries, trial table, distinct included units per group and outcome, pending reviews, notes, video times, original filenames, reviewers and dated changes. Worksheet names and stable column headings are in English. Item titles follow the selected interface language. When a new plan replaces the old one, its predecessor remains available in the report selector. Restarting the same plan keeps its study and take history.
+
+Moment notes and outcome decisions have separate Save buttons. If another device changes the study or starts recording while you are editing, a read-only draft lets you copy your text before closing the window.
+
+The recording device uses its media clock for a live mark. A remote controller estimates the position from the synchronized recorder clock. Review in the browser uses the saved video, with a temporary viewing copy for formats such as WMV and AVI. The original stays in the selected folder. For blinded assessment, plan neutral identifiers and visible labels before capture. The study notes document the laboratory’s allocation and blinding procedures. [ARRIVE guidelines](https://arriveguidelines.org/arrive-guidelines) · [Official study plan](https://arriveguidelines.org/resources/study-plan)
+
+## Record and find a video
+
+1. Under **Experimental plan**, choose an analysis, name the stages, set days and trial counts, and enter an animal ID prefix. **Edit individual IDs** accepts exceptions. Generate the plan, or use **Import**.
+2. Under **Video folder on PC**, click **Choose folder** and select a directory. The full destination appears below the preview. **Open folder** opens that directory in Explorer. The PC remembers the choice. It applies to future takes. The first-use destination is `%LOCALAPPDATA%\Behaviour Record\data\videos`. Older sessions run from Start.cmd use the `dados\videos` directory beside server.py.
+3. Select the fields under **Text on video**. Enable the camera on the device that will film and allow camera access when Windows or the phone asks. The preview shows the crop and the identifying overlay. Select the desired recording source.
+4. Click **Start recording**. Both screens display elapsed time. **Stop recording** sends the take for saving in the chosen PC folder. Keep both windows open until the video filename appears beside the trial. Explicit format selection and sharpening may require additional processing after Stop. If saving fails, the source device offers **Retry upload** and **Download local copy**.
+5. **Previous trial** lets you return to an earlier animal or trial. **Record trial again** saves a new take. **Restart plan** returns the whole plan to pending after confirmation. Expand **Previous recordings** in a trial row to see earlier files. Changing the destination leaves those files where they were recorded.
+
+## Image, sound and file format
+
+New filenames contain the analysis, animal ID, stage, day and trial. If the name already exists in the chosen folder, a new take uses the next available number in parentheses, starting at (2). Existing files keep their names.
+
+If a webcam is detected but its requested mode fails to start, Behaviour Record retries 720p, 480p and the device default. If all modes fail, close any other app using that camera, check its hardware switch and allow camera access for desktop apps in Windows. The built-in Windows Camera app can help identify whether the device is delivering frames. [Windows camera troubleshooting](https://support.microsoft.com/pt-br/windows/hardware/camera/camera-doesn-t-work-in-windows)
+
+Use the toolbar below the preview to switch between effects, cropping, audio and format. The sliders preview adjustments as you drag. The sharpness preview approximates the sharpening applied by FFmpeg during encoding. Open **Crop** to draw a rectangle on the full camera frame. Drag inside to move it, use its corners to resize it, or expand the numeric margins for keyboard adjustments. **Apply crop** saves the selection. Zoom magnifies the retained region. Labels are drawn on the final frame.
+
+**Record microphone** uses the microphone on the filming device. Leave it off for a silent trackless recording. Enable it before starting a take. For ultrasonic vocalizations or force measurements, use the protocol-specific acquisition hardware and keep its timestamps for alignment with the video.
+
+**Auto** uses the browser’s native recording format, normally MP4 or WebM. For explicit AVI, WMV, MP4, MOV, MKV, WebM or sharpening, the app uses a local FFmpeg installation with the corresponding encoders. It detects ffmpeg.exe beside the executable, on PATH or in a standard Gyan.FFmpeg WinGet installation. [FFmpeg for Windows](https://ffmpeg.org/download.html#build-windows)
+
+## Phone connection
+
+### Internet QR for iPhone and Android
+
+1. Connect the PC and phone to the internet. The PC can use Ethernet or Wi-Fi and the phone can use Wi-Fi, 4G or 5G. The desktop prepares the Internet QR at launch. Open **Connect a phone** to see it. If the connection failed, choose **Create Internet QR** to retry. Keep the PC awake and the app open.
+2. Once the QR appears, scan it with the phone camera and open the link in Safari or Chrome. **Control Behaviour Record** operates the experimental plan and the PC camera. **Use phone as camera** streams the preview and lets the PC start and stop a recording. Allow the camera and, if needed, microphone. Keep the page in the foreground until the PC shows the filename.
+3. Click **Disconnect Internet link** when finished. The next session gets a new QR. The QR contains the session credential, so share it only with the intended operator.
+
+The supplied Windows x64 connector opens an outbound Cloudflare Quick Tunnel. A public HTTPS check must reach this instance before the QR appears. The phone uses its browser and needs no account, app or certificate installation. Cloudflare carries controls, previews and video uploads while the session is open. The final files are saved on the PC. The connector requires outbound TCP 7844 and access to the provider over HTTPS. Temporary Quick Tunnels have no uptime guarantee. [Cloudflare Quick Tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
+
+The phone sends recordings in chunks of up to 4 MiB. If the connection drops, keep the camera page open, reconnect and use **Retry upload** if shown. The PC reports the last accepted position for the current take. If the session has ended, use **Download local copy** on the still-open phone page to keep the recording.
+
+The desktop uses the Internet QR for phone pairing. Disconnecting keeps the link closed until you request a new one or restart the program. Recording on the PC works offline.
+
+## Import and export
+
+**Export** is available with the Trials table collapsed. Open **Trials** to inspect individual rows. XLSX, CSV and tab-separated TXT contain one row per trial with the headers `analysis,id,stage,trial,day`, the current video filename, folder and duration. Import also accepts `analise` and `dia` and recreates the experimental plan.
+
+| Destination | How to use the export |
+| --- | --- |
+| ANY-maze | Extract the ZIP. In the experiment protocol enable your own animal IDs and manual scheduling, register the same animals and allow the planned number of trials. Choose **Experiment → Import tests** and select **tests.csv**. Each row schedules its animal in the original order. For protocols with the text test fields **BR Analysis**, **BR Stage**, **BR Day** and **BR Trial**, import **tests-with-fields.csv** instead. It is included when all field values fit the 80-character limit. Import one schedule only. Use **trial-reference.xlsx** to assign each video in the prerecorded-video workflow. [Test import](https://www.anymaze.co.uk/help/any-maze_import_tests.htm) · [Video tracking](https://www.any-maze.com/support/guides/tracking-in-pre-recorded-videos/) |
+| EthoVision XT | Create the planned rows and matching text independent variables in **Setup → Trial List**. Arrange them as **Animal ID, Analysis, Stage, Day, Trial**. Copy the Excel **Trial List** data cells below the headings, then paste into the first matching cell. Use the **Videos** worksheet to assign the files for prerecorded acquisition. [Noldus Trial List](https://noldus.com/shared/resources/book/noldus-product-documentation/chapter/ethovision-xt/page/ethovision-xt-19-trial-list-edit-the-trial-list) |
+| BORIS | Open **Behaviour-Record.boris** as a project, or import its observations into an existing project. Each trial with a current recording becomes a media observation with its animal ID, analysis, stage, day and trial. Observation numbers refer to the original table rows. Define your ethogram to begin scoring. The exporter reads metadata from the actual files via ffprobe and identifies any unreadable file. The project references the original PC paths. [BORIS observations guide](https://www.boris.unito.it/user_guide/managing_observations/) |
+
+All three profiles refer to the current take for a trial. Prior takes stay available in the recorder. Keep the media files accessible to the analysis program. The flag artwork is bundled locally under the MIT license. [flag-icons](https://github.com/lipis/flag-icons)
+
+## Catalogue and sources
+
+This release has 79 selectable entries covering named assays, protocol variants and observation modes. Search a full name or code and group by name, animal or research area. The app uses short catalogue codes where terminology varies between labs. The species listed are typical recorded uses. **Custom analysis** accepts further paradigms and local variants. Catalogue entries configure recording and identification. Analysis of freezing, locomotion or other outcomes takes place in the researcher’s scoring workflow.
+
+- **Fear learning and memory.** Fear Conditioning, Contextual Fear Conditioning, Cued Fear Conditioning, Delay Fear Conditioning, Trace Fear Conditioning, Fear Extinction and Fear-Potentiated Startle have separate entries. Context and cue describe what predicts the event. Delay and trace describe the timing between signals. The timing categories can overlap with cued conditioning. [Methods of Behavior Analysis in Neuroscience](https://www.ncbi.nlm.nih.gov/books/NBK5223/) · [Duke-NUS Behavioural Phenotyping Core](https://www.duke-nus.edu.sg/research/research-facilities/behavioural-phenotyping-core-facility)
+- **Rodent behaviour.** Spatial memory, object recognition, operant learning, social interaction, affect-related behaviour, activity, sensory and motor function. [Minnesota Mouse Behavior Core](https://med.umn.edu/neuroscience/research/mouse-behavior-core/testing-options) · [Indiana University Behavioral Phenotyping Core](https://medicine.iu.edu/service-cores/facilities/behavioral-phenotype/capabilities) · [UCLA Behavioral Testing Core](https://btc.psych.ucla.edu/wp-content/uploads/sites/138/2020/12/All_Tests_Poster.pdf) · [West Virginia University Rodent Behavior Core](https://animal.research.wvu.edu/files/d/f28bca1e-c7c2-4308-b2a4-3e6d86c22c6d/rodent-behavior-core-sop.pdf)
+- **Zebrafish.** Novel tank exploration, shoaling, mirror response, and visual or motor responses. [Zebrafish behaviour phenotyping](https://pmc.ncbi.nlm.nih.gov/articles/PMC3629777/) · [Zebrafish visual behaviour](https://pmc.ncbi.nlm.nih.gov/articles/PMC7341899/)
+- **Invertebrates.** Fly locomotion and courtship, nematode movement and chemotaxis, honey bee proboscis extension and dance observation. [Drosophila behaviour](https://pubmed.ncbi.nlm.nih.gov/27730591/) · [C. elegans assays](https://pmc.ncbi.nlm.nih.gov/articles/PMC3128206/) · [Honey bee conditioning](https://pmc.ncbi.nlm.nih.gov/articles/PMC6057764/) · [Honey bee dance observation](https://pmc.ncbi.nlm.nih.gov/articles/PMC5934941/)
+- **Other vertebrates.** Novelty and approach assays, tonic immobility in birds, eyeblink conditioning in rabbits, and cognitive testing in nonhuman primates. [Cattle temperament](https://doi.org/10.5680/mcpb015) · [Canine behaviour](https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2024.1455574/full) · [Poultry fear tests](https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Aarticle%3AS0962728623000970/resource/name/S0962728623000970sup001.pdf) · [Primate memory tasks](https://pmc.ncbi.nlm.nih.gov/articles/PMC5890935/) · [Primate detour reaching](https://pmc.ncbi.nlm.nih.gov/articles/PMC6426242/)
+
+
+## Development
+
+Install requirements-dev.txt for Windows builds. Run build.cmd for the Windows executable. Linux uses linux_desktop.py. Automated checks are in tests/.

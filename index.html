@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Behaviour Record</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/brand.svg" type="image/svg+xml">
+  <script defer src="/translations.js"></script>
+  <script defer src="/catalog.js"></script>
+  <script defer src="/framing.js"></script>
+  <script defer src="/capture.js"></script>
+  <script defer src="/arrive.js"></script>
+  <script defer src="/tutorial.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+  <span class="brand"><img src="/brand.svg" width="36" height="36" alt="">Behaviour <span>Record</span></span>
+  <nav><a href="#experiment" data-i18n="plan">Experimental plan</a><a href="#trial-queue" data-i18n="trials">Trials</a><a href="#phonePanel" id="openPairing" data-i18n="phoneConnect">Connect a phone</a></nav>
+  <div class="header-controls">
+    <label class="study-mode"><span data-i18n="mode">Mode</span><select id="studyMode"><option value="simple" data-i18n="arSimple">Simple</option><option value="arrive">ARRIVE 2.0</option></select></label>
+    <button type="button" id="howToUse" disabled aria-haspopup="dialog" aria-controls="tutorial" data-i18n="tourHelp">How to use</button>
+    <div class="language-control"><span id="languageLabel" data-i18n="language">Language</span><select id="locale" hidden><option value="en">English</option><option value="pt-BR">Português (Brasil)</option><option value="pt-PT">Português (Portugal)</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="zh-Hans">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="ru">Русский</option><option value="bn">বাংলা</option><option value="vi">Tiếng Việt</option></select><button type="button" id="languageButton" aria-haspopup="dialog" aria-labelledby="languageLabel languageName"><img id="languageFlag" class="flag" alt=""><span id="languageName"></span><span aria-hidden="true">▾</span></button></div>
+    <label><span data-i18n="theme">Theme</span><select id="theme"><option value="light" data-i18n="light">Light</option><option value="dark" data-i18n="dark">Dark</option></select></label>
+    <span id="connection" class="connection" role="status">Connecting…</span>
+  </div>
+</header>
+<main>
+  <h1 data-i18n="title">Record trials</h1>
+  <section id="studyStrip" class="study-strip" aria-label="ARRIVE 2.0" hidden>
+    <div class="study-heading">
+      <h2>ARRIVE 2.0</h2>
+      <button type="button" id="studyAboutToggle" aria-expanded="false" aria-controls="studyAbout"><span data-i18n="arAbout">What is ARRIVE mode?</span><span class="about-chevron" aria-hidden="true"></span></button>
+    </div>
+    <div class="toolbar"><button id="studyPlan" data-i18n="arProtocol">Study protocol</button><button id="studyReview" data-i18n="arReview">Review</button><button id="studyExport" data-i18n="arReport">Study report</button></div>
+    <div id="studyAbout" aria-labelledby="studyAboutToggle" role="region" hidden>
+      <p class="about-intro" data-i18n="arAboutIntro">ARRIVE 2.0 provides guidelines for reporting animal research. This mode brings the study plan, video observations and decisions together for your report.</p>
+      <dl class="about-flow">
+        <div><dt data-i18n="arBefore">Before recording</dt><dd data-i18n="arBeforeText">Record the groups, outcome measures and inclusion and exclusion criteria in the study protocol.</dd></div>
+        <div><dt data-i18n="arDuring">During recording</dt><dd data-i18n="arDuringText">If the camera moves, for example, select Mark moment. The video keeps recording and the time is saved for review.</dd></div>
+        <div><dt data-i18n="arAfter">After recording</dt><dd data-i18n="arAfterText">Review the marked clip. You decide how to treat each outcome, record the reason and export the study report.</dd></div>
+      </dl>
+      <div class="about-links"><button type="button" id="aboutTutorial" aria-haspopup="dialog" aria-controls="tutorial" data-i18n="tourHelp">How to use</button><a href="https://arriveguidelines.org/arrive-guidelines" target="_blank" rel="noopener noreferrer" data-i18n="arOfficial">Official ARRIVE guidelines</a></div>
+    </div>
+  </section>
+  <div class="workspace">
+    <section class="capture" aria-label="Recording" data-i18n-aria="recording">
+      <div class="current">
+        <div><small data-i18n="selectedTrial">Selected trial</small><strong id="current" data-i18n="none">No trial selected</strong></div>
+        <button id="record" class="primary" disabled data-i18n="start">Start recording</button>
+        <button id="previousTrial" disabled data-i18n="previousTrial">Previous trial</button>
+        <button id="next" disabled data-i18n="nextTrial">Next trial</button>
+      </div>
+      <div id="momentTools" hidden><button id="markMoment" type="button" data-i18n="arMark">Mark moment</button><span id="momentReceipt" role="status"></span></div>
+      <div class="camera-bar">
+        <h2 data-i18n="camera">Camera</h2>
+        <div><time id="elapsed">00:00</time> · <span id="status" aria-live="polite" data-i18n="idle">Ready</span></div>
+      </div>
+      <div class="monitor">
+        <canvas id="preview" width="1280" height="720" hidden></canvas>
+        <img id="remotePreview" hidden alt="" />
+        <div id="placeholder">
+          <p data-i18n="placeholder">Enable the camera on this device to check the framing.</p>
+        </div>
+        <video id="video" muted playsinline hidden></video>
+      </div>
+      <section class="capture-settings" aria-labelledby="settingsTitle">
+        <h2 id="settingsTitle" data-i18n="captureSettings">Recording settings</h2>
+        <div class="tool-strip" role="group" data-i18n-aria="captureSettings">
+          <button type="button" aria-controls="effects" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h5m4 0h7M4 12h10m4 0h2M4 18h2m4 0h10M9 3v6m5 0v6M7 15v6"/></svg><span data-i18n="effectsLabel">Effects</span></button>
+          <button type="button" aria-controls="cropEditor" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v15h15M3 6h15v15"/></svg><span data-i18n="cropLabel">Crop</span></button>
+          <button type="button" aria-controls="audioPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></svg><span data-i18n="audioLabel">Audio</span></button>
+          <button type="button" aria-controls="formatPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 9h18M8 5l-2 4m8-4-2 4m8-4-2 4"/></svg><span data-i18n="outputFormat">Video format</span></button>
+        </div>
+        <div id="effects" class="capture-grid tool-panel"></div>
+        <div id="audioPanel" class="tool-panel" hidden><label class="mic-label"><input type="checkbox" id="sound"><span data-i18n="microphone">Record microphone</span></label></div>
+        <div id="formatPanel" class="tool-panel" hidden><label><span data-i18n="outputFormat">Video format</span><select id="outputFormat"><option value="auto" data-i18n="formatAuto">Auto</option><option>MP4</option><option>AVI</option><option>WMV</option><option>MOV</option><option>MKV</option><option>WebM</option></select></label></div>
+      </section>
+      <div class="toolbar camera-tools">
+        <button id="camera" data-i18n="enable">Enable local camera</button>
+        <select id="devices" aria-label="Camera on this device" data-i18n-aria="deviceCamera" hidden></select>
+        <label><span data-i18n="source">Recording source</span> <select id="source"></select></label>
+        <label id="remoteLensLabel" hidden><span data-i18n="camera">Camera</span> <select id="remoteLens"></select></label>
+        <small id="remoteActual"></small>
+      </div>
+      <div id="nativeCapture" class="toolbar" hidden>
+        <button id="openPhoneCamera" type="button" data-i18n="openPhoneCamera">Open phone camera</button>
+        <input id="phoneClip" type="file" accept="video/*" capture="environment" hidden>
+      </div>
+      <div id="recovery" class="toolbar" hidden>
+        <button id="retry" data-i18n="retry">Retry upload</button>
+        <button id="download" data-i18n="download">Download local copy</button>
+        <button id="release" data-i18n="release">Release session</button>
+      </div>
+      <p id="message" class="message" role="status"></p>
+      <div class="save-location">
+        <strong data-i18n="videoFolder">Video folder on PC</strong><span id="folderPath"></span>
+        <div class="toolbar"><button id="pickFolder" data-i18n="chooseFolder">Choose folder</button><button id="openFolder" data-i18n="openFolder">Open folder</button></div>
+      </div>
+
+    </section>
+    <aside>
+      <section id="experiment">
+        <h2 data-i18n="plan">Experimental plan</h2>
+        <form id="plan">
+          <div class="analysis-field">
+            <label for="pickAnalysis" data-i18n="analysis">Analysis</label>
+            <button id="pickAnalysis" type="button" aria-haspopup="dialog" aria-controls="library"><span id="chosenAnalysis">Morris Water Maze - MWM</span><span aria-hidden="true">⌄</span></button>
+            <input id="analysis" type="hidden" value="Morris Water Maze - MWM">
+          </div>
+          <div class="counts">
+            <label><span data-i18n="animals">Animals</span><input id="animals" type="number" min="1" max="10000" value="4" required></label>
+            <label><span data-i18n="stages">Stages</span><input id="stageCount" type="number" min="1" max="100" value="2" required></label>
+            <label><span data-i18n="trialsPerStage">Trials per stage</span><input id="trials" type="number" min="1" max="1000" value="3" required></label>
+          </div>
+          <label><span data-i18n="idPrefix">Animal ID prefix</span>
+            <input id="idPrefix" value="R" maxlength="96" placeholder="ID, CP">
+          </label>
+          <details class="id-editor">
+            <summary><span data-i18n="editIds">Edit individual IDs</span><span id="id-example"></span></summary>
+            <div id="animal-id-list"></div>
+            <div class="toolbar pages" id="id-pages">
+              <button id="id-back" type="button" data-i18n="previous">Previous</button>
+              <span id="id-page"></span>
+              <button id="id-next" type="button" data-i18n="next">Next</button>
+            </div>
+          </details>
+          <div id="stages" class="stage-list"></div>
+          <button id="generate" class="plan-button" type="submit" data-i18n="generate">Generate plan</button>
+        </form>
+        <div class="hint">
+          <strong data-i18n="recommendation">Recommended camera setup</strong>
+          <p id="hint"></p>
+          <label><span data-i18n="mode">Mode</span> <select id="mode">
+            <option value="auto" data-i18n="auto">Use analysis recommendation</option>
+            <option value="30">1080p · 30 fps</option>
+            <option value="60">1080p · 60 fps</option>
+            <option value="24">720p · 24 fps</option>
+          </select></label>
+          <small id="actual"></small>
+        </div>
+      </section>
+      <details class="settings-panel">
+        <summary data-i18n="overlay">Text on video</summary>
+        <div class="fields" id="fields"></div>
+      </details>
+      <details class="settings-panel" id="phonePanel">
+        <summary data-i18n="phoneConnect">Connect a phone</summary>
+        <p data-i18n="internetHelp"></p>
+        <div class="toolbar">
+          <button type="button" id="internetStart" data-i18n="internetStart">Create Internet QR</button>
+          <button type="button" id="internetStop" hidden data-i18n="internetStop">Disconnect Internet link</button>
+        </div>
+        <p id="internetNotice" role="status"></p>
+        <img id="internetQR" width="224" height="224" alt="Internet QR" hidden>
+      </details>
+    </aside>
+  </div>
+  <section class="trials" id="trial-queue">
+    <div class="section-head">
+      <h2><button type="button" id="toggleTrials" aria-expanded="false" aria-controls="trialTable"><span class="disclosure" aria-hidden="true">▸</span><span data-i18n="trials">Trials</span> <span id="total"></span></button></h2>
+      <div class="toolbar">
+        <input id="file" type="file" accept=".xlsx,.csv,.txt" hidden>
+        <button id="restartPlan" disabled data-i18n="restartPlan">Restart plan</button>
+        <button id="import" data-i18n="import">Import</button>
+        <button id="exportMenu" data-i18n="export">Export</button>
+      </div>
+    </div>
+    <div id="trialTable" hidden>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th data-i18n="analysis">Analysis</th><th data-i18n="id">ID</th><th data-i18n="stage">Stage</th><th data-i18n="trial">Trial</th><th data-i18n="day">Day</th><th data-i18n="video">Video</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="toolbar pages"><button id="backPage" data-i18n="previous">Previous</button><span id="page"></span><button id="nextPage" data-i18n="next">Next</button></div>
+    </div>
+  </section>
+</main>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="previewSharp" color-interpolation-filters="sRGB"><feConvolveMatrix id="sharpKernel" order="3" kernelMatrix="0 0 0 0 1 0 0 0 0" preserveAlpha="true"/></filter></svg>
+<dialog id="cropEditor" aria-labelledby="cropTitle">
+  <div class="library-head"><h2 id="cropTitle" data-i18n="cropLabel">Crop</h2><button id="cropClose" type="button" data-i18n-aria="close">&times;</button></div>
+  <p class="crop-help" data-i18n="cropHelp">Drag a corner to resize, or drag inside to move.</p>
+  <div id="cropStage"><canvas id="cropFrame" width="640" height="360"></canvas><div id="cropBox"><i data-corner="nw"></i><i data-corner="ne"></i><i data-corner="sw"></i><i data-corner="se"></i></div></div>
+  <details class="crop-values"><summary data-i18n="crop">Crop margins (%)</summary><div id="crop" class="capture-grid"></div></details>
+  <div class="crop-actions"><button id="cropReset" data-i18n="fullFrame">Full frame</button><button id="cropApply" class="plan-button" data-i18n="applyCrop">Apply crop</button></div>
+</dialog>
+<dialog id="tutorial" aria-labelledby="tourHeading" aria-describedby="tourBody">
+  <div id="tourFocus" aria-hidden="true" hidden></div>
+  <div id="tourCard">
+    <div class="tour-top"><span id="tourMode"></span><span id="tourCount"></span></div>
+    <progress id="tourProgress" aria-hidden="true"></progress>
+    <div class="tour-page" aria-live="polite" aria-atomic="true">
+      <div id="tourArt" aria-hidden="true"></div>
+      <h2 id="tourHeading"></h2>
+      <p id="tourBody"></p>
+    </div>
+    <div class="tour-actions">
+      <button type="button" id="tourSkip" data-i18n="tourSkip">Skip tutorial</button>
+      <button type="button" id="tourBack" data-i18n="previous">Previous</button>
+      <button type="button" id="tourNext" class="plan-button" autofocus>Next</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="studyDialog" class="study-dialog" aria-labelledby="studyTitle">
+  <div class="library-head"><h2 id="studyTitle">ARRIVE 2.0</h2><button id="studyClose" type="button" data-i18n-aria="close">×</button></div>
+  <p id="studyDraftHint" role="status" data-i18n="arDraftHint" hidden>The recording or study has changed. Copy any unsaved text before closing this window.</p>
+  <div class="study-content">
+    <fieldset id="studyInputs" aria-labelledby="studyTitle">
+    <section id="studyPlanning" hidden>
+      <label class="study-field"><span data-i18n="arSection">Section</span><select id="studyItem"></select></label>
+      <div id="studyItemFields"><p id="studyHint"></p>
+        <label class="study-field"><span data-i18n="arNotes">Notes</span><textarea id="studyText" maxlength="8000" rows="5"></textarea></label>
+        <a id="studyGuide" target="_blank" rel="noopener noreferrer" data-i18n="arGuide">Read guideline</a>
+      </div>
+      <div id="studyAssignment" hidden>
+        <label class="study-field"><span data-i18n="animalIds">Animal IDs</span><select id="studyAnimal"></select></label>
+        <div class="study-pair"><label class="study-field"><span data-i18n="arGroup">Group</span><input id="studyGroup" maxlength="100"></label><label class="study-field"><span data-i18n="arUnit">Experimental unit</span><input id="studyUnit" maxlength="100"></label></div>
+      </div>
+      <div id="studyOutcomes" hidden><label class="study-field"><span data-i18n="arOutcomeLines">Outcome measures, one per line</span><textarea id="studyMeasures" rows="5"></textarea></label></div>
+      <button id="studySave" class="plan-button" data-i18n="arSave">Save</button>
+    </section>
+    <section id="studyReviewing" hidden>
+      <label class="study-field"><span data-i18n="selectedTrial">Selected trial</span><select id="reviewRow"></select></label>
+      <div id="reviewContent">
+        <label class="study-field"><span data-i18n="video">Video</span><select id="reviewTake"></select></label>
+        <div id="reviewMedia" hidden><video id="studyPlayer" controls playsinline preload="metadata"></video><button id="reviewMark" data-i18n="arMark">Mark moment</button></div>
+        <div id="momentBlock" hidden><h3 data-i18n="arMoments">Marked moments</h3><div id="momentList"></div>
+          <label id="momentEditor" class="study-field" hidden><span data-i18n="arNotes">Notes</span><textarea id="momentNote" rows="2" maxlength="2000"></textarea></label>
+          <button id="momentSave" hidden data-i18n="arSave">Save</button>
+        </div>
+        <h3 data-i18n="arOutcomeReview">Outcome review</h3>
+        <p id="historicalReview" hidden data-i18n="arCurrentDecision"></p>
+        <p id="reviewSetup" data-i18n="arAddOutcome">Add outcome measures to the study plan.</p>
+        <div id="reviewDecision" hidden>
+          <label class="study-field"><span data-i18n="arOutcome">Outcome</span><select id="reviewOutcome"></select></label>
+          <label class="study-field"><span data-i18n="arDecision">Decision</span><select id="reviewStatus"><option value="pending" data-i18n="arPending"></option><option value="included" data-i18n="arIncluded"></option><option value="excluded" data-i18n="arExcluded"></option><option value="missing" data-i18n="arMissing"></option></select></label>
+          <label class="study-field"><span data-i18n="arReviewer">Reviewer</span><input id="reviewerName" maxlength="100"></label>
+          <label class="study-field"><span data-i18n="arReason">Reason</span><textarea id="reviewReason" rows="2" maxlength="2000" aria-describedby="reviewReasonHint"></textarea><small id="reviewReasonHint" data-i18n="arReasonNeeded" hidden>Give a reason for an exclusion or a missing value.</small></label>
+          <button id="reviewSave" class="plan-button" data-i18n="arSave">Save</button>
+        </div>
+      </div>
+    </section>
+    <section id="studyReports" hidden>
+      <label class="study-field"><span data-i18n="arReport">Study report</span><select id="reportStudy"></select></label>
+      <button id="reportDownload" class="plan-button">XLSX ↓</button>
+    </section>
+    </fieldset>
+    <p id="studyNotice" role="status" aria-live="polite"></p>
+  </div>
+</dialog>
+<dialog id="languageDialog" aria-labelledby="languageTitle"><div class="library-head"><h2 id="languageTitle" data-i18n="language">Language</h2><button type="button" id="languageClose" data-i18n-aria="close">×</button></div><div id="languageChoices"></div></dialog>
+<dialog id="exportDialog"><form method="dialog"><h2 data-i18n="export">Export</h2><div class="toolbar">
+  <button type="button" data-export="xlsx">XLSX</button><button type="button" data-export="csv">CSV</button><button type="button" data-export="txt">TXT</button>
+  </div><div class="export-profiles">
+    <button type="button" data-profile="anymaze">ANY-maze <small>ZIP</small></button><p data-i18n="anyGuide"></p>
+    <button type="button" data-profile="ethovision">EthoVision XT <small>XLSX</small></button><p data-i18n="ethoGuide"></p>
+    <button type="button" data-profile="boris">BORIS <small>.boris</small></button><p data-i18n="borisGuide"></p>
+  </div><p id="exportNotice" role="status"></p><button data-i18n="close">Close</button></form></dialog>
+<dialog id="phoneRole"><h2 data-i18n="phoneConnect">Connect a phone</h2><p id="roleMessage" role="status"></p>
+
+  <div class="toolbar"><button id="phoneAsCamera" data-i18n="asCamera">Use phone as camera</button><button id="phoneAsControl" data-i18n="asControl">Control Behaviour Record</button></div>
+</dialog>
+<button id="switchRole" hidden data-i18n="switchRole">Change phone role</button>
+<dialog id="library" aria-labelledby="library-title">
+  <div class="library-head"><h2 id="library-title" data-i18n="library">Analysis library</h2><button type="button" id="closeLibrary" aria-label="Close" data-i18n-aria="close">×</button></div>
+  <div class="library-tools">
+    <label><span data-i18n="searchAssays">Find an analysis</span><input type="search" id="assaySearch" autocomplete="off" placeholder="MWM, Morris…"></label>
+    <label><span data-i18n="organize">Organize by</span><select id="orderAssays">
+      <option value="name" data-i18n="alphabetical">Alphabetical order</option>
+      <option value="species" data-i18n="species">Animal species</option>
+      <option value="area" data-i18n="area">Test area</option>
+    </select></label>
+  </div>
+  <div class="library-results" id="assayResults"></div>
+  <div class="custom-assay">
+    <label for="customAnalysis" data-i18n="customAnalysis">Custom analysis</label>
+    <div><input id="customAnalysis" maxlength="100"><button id="useCustom" type="button" data-i18n="select">Select</button></div>
+  </div>
+</dialog>
+</body>
+</html>
