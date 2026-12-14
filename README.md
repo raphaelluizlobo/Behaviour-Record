@@ -1,16 +1,16 @@
 # Behaviour Record
 
-Grave vídeos de experimentos comportamentais e mantenha cada arquivo associado ao animal, à etapa, ao dia e à tentativa. Use a câmera do computador ou um celular pareado por QR e exporte os registros para análise em ANY-maze, EthoVision XT ou BORIS.
+Record behavioral experiments and keep each video linked to its animal, stage, day, and trial. Use a computer camera or pair a phone by QR code to film or control the recorder. Export trial records for analysis in ANY-maze, EthoVision XT, or BORIS.
 
-## Idiomas da interface
+## Interface languages
 
-Abra **Language** no topo da janela. Escolha entre inglês (EUA), português (Brasil), português (Portugal), espanhol, francês, alemão, italiano, neerlandês, chinês simplificado, japonês, coreano, hindi, árabe, russo, bengali e vietnamita. Cada dispositivo lembra sua escolha.
+Open **Language** at the top of the window. Each device remembers its own selection. The 16 options are English (United States), Portuguese (Brazil), Portuguese (Portugal), Spanish, French, German, Italian, Dutch, Simplified Chinese, Japanese, Korean, Hindi, Arabic, Russian, Bengali, and Vietnamese.
 
-## Instalação no Windows
+## Install on Windows
 
-1. Instale o [Python 3.13 de 64 bits](https://www.python.org/downloads/windows/) com o inicializador `py` e confira se o Microsoft Edge está instalado.
-2. Na página principal do repositório, clique em **Code → Download ZIP**. Extraia a pasta inteira. Abra a pasta que contém `desktop.py` e `requirements.txt`.
-3. Na barra de endereço dessa pasta no Explorador, digite `powershell` e pressione Enter. Execute as três linhas abaixo, uma por vez.
+1. Install [64-bit Python 3.13 for Windows](https://www.python.org/downloads/windows/) with the `py` launcher. Make sure Microsoft Edge is installed.
+2. On the repository home page, select **Code → Download ZIP**. Extract the entire ZIP file and open the folder containing `desktop.py` and `requirements.txt`.
+3. In File Explorer, type `powershell` in that folder’s address bar and press Enter. Run these commands one at a time to create an environment, install the dependencies, and open the recorder.
 
    ```powershell
    py -3.13 -m venv .venv
@@ -18,42 +18,42 @@ Abra **Language** no topo da janela. Escolha entre inglês (EUA), português (Br
    .\.venv\Scripts\python.exe desktop.py
    ```
 
-4. Autorize a câmera quando o Edge abrir. Nas próximas sessões, execute apenas a última linha na mesma pasta.
-5. Para conversão de vídeos e exportação ao BORIS, instale FFmpeg e ffprobe com `winget install --id Gyan.FFmpeg -e` e reabra o terminal. Para o QR entre redes diferentes, prepare o conector com `.\.venv\Scripts\python.exe bundle_internet.py work/toolchain` e reinicie o gravador.
+4. Allow camera access when Edge prompts you. To open the recorder again, run the last command from the same folder.
+5. For video conversion and BORIS export, install FFmpeg and ffprobe with `winget install --id Gyan.FFmpeg -e`, then reopen PowerShell. To pair a phone across different networks, run `.\.venv\Scripts\python.exe bundle_internet.py work/toolchain` from the project folder and restart the recorder.
 
-Se você recebeu o pacote portátil Windows, extraia a pasta completa e abra **Behaviour Record 0.15.exe**. Mantenha os arquivos auxiliares ao lado do executável.
+**Portable Windows package.** If you received the portable package, extract the entire folder and open **Behaviour Record 0.15.exe**. Keep the bundled utilities alongside the executable.
 
-## Instalação no Linux (Ubuntu ou Debian)
+## Install on Linux (Ubuntu or Debian)
 
-1. Use uma sessão gráfica com navegador baseado em Chromium como padrão. Instale as dependências no terminal.
+1. Use a graphical desktop with a Chromium-based browser set as your default. Open a terminal and install the system dependencies.
 
    ```sh
    sudo apt update
    sudo apt install git python3 python3-venv ffmpeg zenity xdg-utils
    ```
 
-2. Baixe o projeto e entre na pasta.
+2. Download the project and open its directory.
 
    ```sh
    git clone https://github.com/raphaelluizlobo/Behaviour-Record.git
    cd Behaviour-Record
    ```
 
-3. Crie o ambiente e instale as bibliotecas.
+3. Create a Python environment and install the libraries.
 
    ```sh
    python3 -m venv .venv
    .venv/bin/python -m pip install -r requirements.txt
    ```
 
-4. Execute `.venv/bin/python linux_desktop.py`, autorize a câmera e mantenha o terminal aberto durante a coleta. Após salvar a última gravação, pressione **Ctrl+C** para encerrar. Na próxima sessão, volte à pasta e repita esse passo.
-5. Os estudos ficam em `~/.local/share/behaviour-record` por padrão. Para usar o QR entre redes diferentes, instale também [cloudflared](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/) no PATH. A gravação local funciona offline.
+4. Run `.venv/bin/python linux_desktop.py` and allow camera access in your browser. Keep the terminal open during recording. After the last video has been saved, press **Ctrl+C** in the terminal to exit. For later sessions, return to the same directory and repeat this step.
+5. By default, study data is stored in `~/.local/share/behaviour-record`. For QR pairing across different networks, install [cloudflared](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/) on your PATH. Local recording works offline.
 
-A edição Linux é distribuída em código-fonte. A validação da câmera física nessa plataforma está pendente.
+The Linux edition is distributed as source code. Recording with a physical camera on Linux still awaits validation.
 
-## Primeira gravação
+## Make your first recording
 
-Selecione seu idioma, escolha o modo **Simples** e abra **Como usar**. Gere um plano, escolha uma pasta, ative a câmera e grave uma tentativa de teste. Ao parar, confira o nome do arquivo e reproduza o vídeo antes de começar a coleta.
+Choose your language, select **Simple** mode, and open **How to use** for the illustrated tutorial. Generate a plan, choose a video folder, enable the camera, and record a test trial. After stopping, check the filename and play the video before starting your experiment.
 
 ## Simple and ARRIVE modes
 
