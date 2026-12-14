@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the version of Behaviour Record used in your study."
+title: "Behaviour Record: A cross-platform software for standardized video acquisition, experimental documentation, and reproducibility in behavioral research"
+version: "0.15"
+authors:
+  - given-names: Raphael
+    family-names: Lobo
+repository-code: "https://github.com/raphaelluizlobo/Behaviour-Record"
+keywords:
+  - Behavioral neuroscience
+  - Animal behavior
+  - Video acquisition
+  - ARRIVE 2.0
+  - Reproducibility
+  - Experimental design
+  - Research software
+  - Data management

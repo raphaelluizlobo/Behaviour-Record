@@ -135,3 +135,15 @@ This release has 79 selectable entries covering named assays, protocol variants 
 ## Development
 
 Install requirements-dev.txt for Windows builds. Run build.cmd for the Windows executable. Linux uses linux_desktop.py. Automated checks are in tests/.
+
+## Scientific citation
+
+When reporting a study, cite the software version used and record the acquisition settings alongside the trial data. The repository provides machine-readable authorship and version metadata in [CITATION.cff](CITATION.cff). Until a version-specific DOI is available, use the scientific title below, version 0.15 and the [repository URL](https://github.com/raphaelluizlobo/Behaviour-Record).
+
+**Behaviour Record: A cross-platform software for standardized video acquisition, experimental documentation, and reproducibility in behavioral research**
+
+## Reporting and validation limits
+
+ARRIVE 2.0 mode helps researchers document their decisions, including inclusion and exclusion criteria. The researcher defines the criteria, records occurrences and explains exclusions. Completing the form does not establish full compliance with the [ARRIVE guidelines](https://arriveguidelines.org/arrive-guidelines). Review the study and manuscript against the guidelines before submission.
+
+The Linux source launcher is provided. Physical camera acquisition, phone pairing, audio, browser permissions and a full recording-to-export session still require validation on representative Linux systems. Automated export checks exercise generated files. Compatibility with a specific installed analysis program should be checked using a pilot trial. The software records and organizes video for downstream analysis.

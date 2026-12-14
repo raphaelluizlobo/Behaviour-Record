@@ -1,0 +1,12 @@
+# Changelog
+
+## 0.15
+
+Feature inventory for the 0.15 snapshot. Earlier versions introduced some of these features.
+
+- Record from a computer camera, or pair a phone using a QR code for camera input or remote control.
+- Plan trials by animal, stage and day. Keep earlier takes and associate the selected recording with its trial.
+- Adjust framing and effects, and choose a video output format.
+- Use Simple mode for acquisition or ARRIVE 2.0 mode to document study design, criteria, occurrences and outcome decisions.
+- Export trial tables and prepare schedules or observation files for ANY-maze, EthoVision XT and BORIS.
+- Launch from the Windows executable or run from source on Linux.

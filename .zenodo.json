@@ -1,0 +1,21 @@
+{
+  "upload_type": "software",
+  "title": "Behaviour Record: A cross-platform software for standardized video acquisition, experimental documentation, and reproducibility in behavioral research",
+  "version": "0.15",
+  "creators": [
+    {
+      "name": "Lobo, Raphael"
+    }
+  ],
+  "description": "Behaviour Record links behavioral research video recordings to animals, stages, days and trials. It supports computer and phone cameras, experimental documentation and exports for downstream analysis. Its optional ARRIVE 2.0 workflow helps researchers record reporting decisions.",
+  "keywords": [
+    "Behavioral neuroscience",
+    "Animal behavior",
+    "Video acquisition",
+    "ARRIVE 2.0",
+    "Reproducibility",
+    "Experimental design",
+    "Research software",
+    "Data management"
+  ]
+}
