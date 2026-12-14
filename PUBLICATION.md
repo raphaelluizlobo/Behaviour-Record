@@ -22,3 +22,22 @@ Before authorizing a release, confirm author identifiers, affiliation, instituti
 ## Privacy review
 
 The tracked text snapshot was screened for common GitHub and AWS key patterns, PEM private-key material and absolute user home paths. The PEM marker in the certificate parser is a delimiter. No matching credential material or personal home paths were identified in that scan. Local session data, generated certificates, videos and build logs are excluded from this publication commit.
+
+## Automated verification on Windows
+
+All 12 repository test scripts exited successfully on 2026-12-14 against application code at 5006537. The fixtures cover simulated browser and phone flows, generated export files, and actual media conversion. Hardware trials and import into commercial analysis software were outside this run.
+
+| Script | Exit code |
+| --- | --- |
+| verify-behaviour-theme.cjs | 0 |
+| verify-behaviour-ux.cjs | 0 |
+| verify-behaviour.cjs | 0 |
+| verify-camera-fallback06.cjs | 0 |
+| verify-catalog.cjs | 0 |
+| verify-phone06.cjs | 0 |
+| verify-qr-retake.cjs | 0 |
+| verify.cjs | 0 |
+| verify-analysis-export.py | 0 |
+| verify-arrive.py | 0 |
+| verify-internet.py | 0 |
+| verify-outputs06.py | 0 |
