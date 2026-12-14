@@ -2,7 +2,7 @@
 
 ## Software rights and dependencies
 
-The project author reports sole authorship of the original code. Institutional agreements and ownership of individual upstream components require separate consideration. MIT is a suitable candidate for the original code once the rights holder authorizes it. The repository currently grants no project-wide MIT license.
+The author confirms sole authorship and ownership of the original code and has authorized its distribution under MIT. The grant covers original project code. Upstream components retain the licenses below.
 
 | Component | License or distribution consideration |
 | --- | --- |
@@ -15,7 +15,7 @@ The project author reports sole authorship of the original code. Institutional a
 | cloudflared | Apache-2.0. The Windows build includes the connector and its license. Review bundled Go component notices before distributing it. |
 | FFmpeg and ffprobe | Installed separately in the prepared ZIP workflow. License terms depend on build configuration. |
 
-Before authorizing a release, confirm author identifiers, affiliation, institutional rights and binary notices. Validate the packaged application on a clean Windows system and perform the Linux hardware checks listed in the README. Retain version 0.15 until these checks and the release criteria for 1.0 are complete.
+Before authorizing a release, check redistribution notices for the exact Windows binaries. Validate the packaged application on a clean Windows system and perform the Linux hardware checks listed in the README. Retain version 0.15 until these checks and the release criteria for 1.0 are complete.
 
 [MIT license](https://opensource.org/license/mit) · [PyInstaller license](https://pyinstaller.org/en/stable/license.html) · [FFmpeg licensing](https://ffmpeg.org/legal.html) · [Zenodo GitHub metadata](https://help.zenodo.org/docs/github/describe-software/zenodo-json/)
 
@@ -25,7 +25,7 @@ The tracked text snapshot was screened for common GitHub and AWS key patterns, P
 
 ## Automated verification on Windows
 
-All 12 repository test scripts exited successfully on 2026-12-14 against application code at 5006537. The fixtures cover simulated browser and phone flows, generated export files, and actual media conversion. Hardware trials and import into commercial analysis software were outside this run.
+All 12 repository test scripts exited successfully on 2026-12-14 against application code at 283178b. The fixtures cover simulated browser and phone flows, generated export files, and actual media conversion. Hardware trials and import into commercial analysis software were outside this run.
 
 | Script | Exit code |
 | --- | --- |
@@ -41,3 +41,9 @@ All 12 repository test scripts exited successfully on 2026-12-14 against applica
 | verify-arrive.py | 0 |
 | verify-internet.py | 0 |
 | verify-outputs06.py | 0 |
+
+## Archive preparation
+
+The CFF file passed the official CFF 1.2.0 schema. The Zenodo JSON file passed JSON parsing and the unofficial Zenodraft metadata schema at revision 8f97661. The creator, affiliation, ORCID, title, keywords, version and license were compared across metadata files. Zenodo ingestion is a separate step at release.
+
+The Windows x64 portable build completed with PyInstaller. Its ZIP passed an integrity check and includes the executable, pinned cloudflared connector, project license and bundled dependency notices. FFmpeg is installed separately. The prepared archive has SHA-256 bde4da4158116c409965eb64c456e57db3dc338763a13e0f2666e244e708a6e9. Testing on a clean Windows installation and a complete transitive notice review for the connector remain pending before distributing the binary.

@@ -1,10 +1,12 @@
 cff-version: 1.2.0
 type: software
+license: MIT
 message: "Please cite the version of Behaviour Record used in your study."
 title: "Behaviour Record: A cross-platform software for standardized video acquisition, experimental documentation, and reproducibility in behavioral research"
 version: "0.15"
 authors:
-  - given-names: Raphael
+  - given-names: "R. L. S. S."
+    affiliation: "Universidade de São Paulo (USP)"
     family-names: Lobo
     orcid: "https://orcid.org/0000-0002-0900-3609"
 repository-code: "https://github.com/raphaelluizlobo/Behaviour-Record"

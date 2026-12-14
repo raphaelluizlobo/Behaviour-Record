@@ -164,6 +164,12 @@ When reporting a study, cite the software version used and record the acquisitio
 
 **Behaviour Record: A cross-platform software for standardized video acquisition, experimental documentation, and reproducibility in behavioral research**
 
+Author: Lobo, R. L. S. S. · Universidade de São Paulo (USP) · [ORCID](https://orcid.org/0000-0002-0900-3609).
+
+## License
+
+The original Behaviour Record code is available under the [MIT License](LICENSE). Third-party components retain their respective licenses. See the [dependency notices](PUBLICATION.md).
+
 ## Reporting and validation limits
 
 ARRIVE 2.0 mode helps researchers document their decisions, including inclusion and exclusion criteria. The researcher defines the criteria, records occurrences and explains exclusions. Completing the form does not establish full compliance with the [ARRIVE guidelines](https://arriveguidelines.org/arrive-guidelines). Review the study and manuscript against the guidelines before submission.
