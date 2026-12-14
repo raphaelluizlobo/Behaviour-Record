@@ -1,5 +1,7 @@
 # Behaviour Record
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25207609.svg)](https://doi.org/10.5281/zenodo.25207609)
+
 Record behavioral experiments and keep each video linked to its animal, stage, day, and trial. Use a computer camera or pair a phone by QR code to film or control the recorder. Export trial records for analysis in ANY-maze, EthoVision XT, or BORIS.
 
 ## Interface languages
@@ -160,9 +162,9 @@ Install requirements-dev.txt for Windows builds. Run build.cmd for the Windows e
 
 ## Scientific citation
 
-When reporting a study, cite the software version used and record the acquisition settings alongside the trial data. The repository provides machine-readable authorship and version metadata in [CITATION.cff](CITATION.cff). Until a version-specific DOI is available, use the scientific title below, version 0.15 and the [repository URL](https://github.com/raphaelluizlobo/Behaviour-Record).
+When reporting a study that used version 0.15, cite the archived software and record the acquisition settings alongside the trial data. Machine-readable citation metadata is available in [CITATION.cff](CITATION.cff).
 
-**Behaviour Record: A cross-platform software for standardized video acquisition, experimental documentation, and reproducibility in behavioral research**
+> Lobo, R. L. S. S. *Behaviour Record: A cross-platform software for standardized video acquisition, experimental documentation, and reproducibility in behavioral research* (Version 0.15) [Computer software]. Zenodo. [10.5281/zenodo.25207609](https://doi.org/10.5281/zenodo.25207609)
 
 Author: Lobo, R. L. S. S. · Universidade de São Paulo (USP) · [ORCID](https://orcid.org/0000-0002-0900-3609).
 

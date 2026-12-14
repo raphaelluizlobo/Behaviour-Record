@@ -44,6 +44,6 @@ All 12 repository test scripts exited successfully on 2026-12-14 against applica
 
 ## Archive preparation
 
-The CFF file passed the official CFF 1.2.0 schema. The Zenodo JSON file passed JSON parsing and the unofficial Zenodraft metadata schema at revision 8f97661. The creator, affiliation, ORCID, title, keywords, version and license were compared across metadata files. Zenodo ingestion is a separate step at release.
+The CFF file passed the official CFF 1.2.0 schema. The Zenodo JSON file passed JSON parsing and the unofficial Zenodraft metadata schema at revision 8f97661. The creator, affiliation, ORCID, title, keywords, version and license were compared across metadata files. Version 0.15 is archived on Zenodo. Cite the [version-specific DOI](https://doi.org/10.5281/zenodo.25207609) when reporting use of this version.
 
 The Windows x64 portable build completed with PyInstaller. Its ZIP passed an integrity check and includes the executable, pinned cloudflared connector, project license and bundled dependency notices. FFmpeg is installed separately. The prepared archive has SHA-256 bde4da4158116c409965eb64c456e57db3dc338763a13e0f2666e244e708a6e9. Testing on a clean Windows installation and a complete transitive notice review for the connector remain pending before distributing the binary.
