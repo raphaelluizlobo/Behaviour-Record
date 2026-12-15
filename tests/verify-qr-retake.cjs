@@ -154,7 +154,8 @@ async function main(){
   const files=await readdir(path.join(data,'data','videos'));
   const videos=files.filter(file=>!file.endsWith('.json'));
   for (const file of videos) assert.ok(files.includes(file+'.json'));
-  assert.deepEqual(videos.sort(),[first,second,third].sort()); for(const v of videos){const seconds=Number(execFileSync("ffprobe",["-v","error","-show_entries","format=duration","-of","csv=p=0",path.join(data,"data","videos",v)]).toString()); assert.ok(seconds>1,"Recorded duration: "+seconds);}
+  assert.deepEqual(videos.sort(),[first,second,third].sort());
+  for (const v of videos) require("./helpers/check-recording.cjs")(path.join(data,"data","videos",v));
   const token=new URL(url).hash.slice(1);
   const base=new URL(url).origin;
   const headers={Authorization:'Bearer '+token};
