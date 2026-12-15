@@ -72,6 +72,8 @@ def clean_rows(records):
         result.append(row)
     if not result:
         raise ValueError('planRequired')
+    if len({tuple(row[key] for key in COLUMNS) for row in result}) != len(result):
+        raise ValueError('duplicateTrial')
     return result
 
 
@@ -101,8 +103,6 @@ def parse_table(table):
         raise ValueError('headers')
     rows = clean_rows(dict(zip(headers, values)) for values in table
                       if any(value is not None and value != '' for value in values))
-    if len({tuple(row[key] for key in COLUMNS) for row in rows}) != len(rows):
-        raise ValueError('duplicateTrial')
     return rows
 
 
@@ -133,9 +133,17 @@ def export_rows(extension):
 
 def change_state(**changes):
     updated = {**STATE, **changes}
-    temporary = DATA / 'sessao.tmp'
-    temporary.write_text(json.dumps(updated, ensure_ascii=False), encoding='utf-8')
-    temporary.replace(DATA / 'sessao.json')
+    temporary = DATA / ('sessao-' + secrets.token_hex(12) + '.tmp')
+    output = temporary.open('x', encoding='utf-8')
+    try:
+        with output:
+            json.dump(updated, output, ensure_ascii=False)
+            output.flush()
+            os.fsync(output.fileno())
+        temporary.replace(DATA / 'sessao.json')
+    except Exception:
+        temporary.unlink(missing_ok=True)
+        raise
     STATE.update(changes)
 
 
@@ -177,6 +185,9 @@ def publish_take(ready, folder, stem, fmt):
     for take in itertools.count(1):
         suffix = '' if take == 1 else f' ({take})'
         target = folder / f'{stem}{suffix}.{fmt}'
+        # Keep a moved video's metadata and retained source associated with its name.
+        if any(target.with_name(target.name + ext).exists() for ext in ('.json', '.source')):
+            continue
         try:
             if os.name == 'nt':
                 ready.rename(target)
