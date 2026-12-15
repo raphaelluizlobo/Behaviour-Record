@@ -3,7 +3,7 @@ type: software
 license: MIT
 message: "Please cite the version of Behaviour Record used in your study."
 title: "Behaviour Record: A cross-platform software for standardized video acquisition, experimental documentation, and reproducibility in behavioral research"
-version: "0.15"
+version: "0.16"
 authors:
   - given-names: "R. L. S. S."
     affiliation: "Universidade de São Paulo (USP)"

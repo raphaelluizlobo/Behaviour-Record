@@ -1,3 +1,4 @@
+import hashlib
 import csv
 import io
 import hashlib
@@ -48,6 +49,13 @@ with server.create_server('127.0.0.1',0,base/'state') as api:
         row=state['rows'][0]
         file=Path(row['videoFolder']) / row['video']
         assert file.parent==folder and file.name==f'FC_A_test_D1_T1.{fmt}'
+        manifest=json.loads(request('export/json'))
+        record=manifest['records'][-1]
+        assert record['version']==manifest['version']=='0.16' and record['takeId']==job
+        assert record['media']['sha256']==hashlib.sha256(file.read_bytes()).hexdigest()
+        assert (folder/record['original']).read_bytes()==clip.read_bytes()
+        assert record['originalSHA256']==hashlib.sha256(clip.read_bytes()).hexdigest()
+        assert json.loads(Path(str(file)+'.json').read_bytes())==record
         again=json.loads(request('video',clip.read_bytes(),{'X-Client':'test','X-Job':job,'Content-Type':'video/mp4'}))
         assert again['rows'][0]['video']==file.name
         info=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_format','-show_streams','-of','json',str(file)]))

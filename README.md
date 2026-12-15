@@ -21,7 +21,7 @@ Open **Language** at the top of the window. Each device remembers its own select
 4. Allow camera access when Edge prompts you. To open the recorder again, run the last command from the same folder.
 5. For video conversion and BORIS export, install FFmpeg and ffprobe with `winget install --id Gyan.FFmpeg -e`, then reopen PowerShell. To pair a phone across different networks, run `.\.venv\Scripts\python.exe bundle_internet.py work/toolchain` from the project folder and restart the recorder.
 
-**Portable Windows package.** If you received the portable package, extract the entire folder and open **Behaviour Record 0.15.exe**. Keep the bundled utilities alongside the executable.
+**Portable Windows package.** If you received the portable package, extract the entire folder and open **Behaviour Record 0.16.exe**. Keep the bundled utilities alongside the executable.
 
 ## Install on Linux (Ubuntu or Debian)
 
@@ -160,7 +160,7 @@ Install requirements-dev.txt for Windows builds. Run build.cmd for the Windows e
 
 ## Scientific citation
 
-When reporting a study, cite the software version used and record the acquisition settings alongside the trial data. The repository provides machine-readable authorship and version metadata in [CITATION.cff](CITATION.cff). Until a version-specific DOI is available, use the scientific title below, version 0.15 and the [repository URL](https://github.com/raphaelluizlobo/Behaviour-Record).
+When reporting a study, cite the software version used and record the acquisition settings alongside the trial data. The repository provides machine-readable authorship and version metadata in [CITATION.cff](CITATION.cff). Until a version-specific DOI is available, use the scientific title below, version 0.16 and the [repository URL](https://github.com/raphaelluizlobo/Behaviour-Record).
 
 **Behaviour Record: A cross-platform software for standardized video acquisition, experimental documentation, and reproducibility in behavioral research**
 

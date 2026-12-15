@@ -23,6 +23,7 @@ from urllib.parse import parse_qs, urlsplit
 from openpyxl import Workbook, load_workbook
 import media_output
 import analysis_export
+import provenance
 import arrive_study
 import bluetooth_pan
 from pan_camera import PanCamera, ios_profile
@@ -98,8 +99,11 @@ def parse_table(table):
     headers = [aliases.get(value, value) for value in normalized]
     if any(headers.count(key) != 1 for key in COLUMNS):
         raise ValueError('headers')
-    return clean_rows(dict(zip(headers, values)) for values in table
+    rows = clean_rows(dict(zip(headers, values)) for values in table
                       if any(value is not None and value != '' for value in values))
+    if len({tuple(row[key] for key in COLUMNS) for row in rows}) != len(rows):
+        raise ValueError('duplicateTrial')
+    return rows
 
 
 def export_rows(extension):
@@ -138,7 +142,7 @@ def change_state(**changes):
 def snapshot():
     devices = CLIENTS.get(STATE['source'], {})
     study = STATE.get('arriveStudy')
-    public = {k: v for k, v in STATE.items() if k != 'arriveStudy'}
+    public = {k: v for k, v in STATE.items() if k not in ('arriveStudy', 'records')}
     return {**public, 'studyId': study['id'] if study else '', 'studyVersion': study['version'] if study else 0,
             'sequence': next(SEQUENCES), 'job': JOB, 'links': list(LINKS), 'panCamera': PAN_CAMERA.info,
             'videoFolder': str(video_folder()), 'now': time.time(),
@@ -325,6 +329,16 @@ class Handler(BaseHTTPRequestHandler):
                     self.send(200, pairing_qr(LINKS[index]), 'image/svg+xml')
                 else:
                     self.send(404, {'error': 'noPhoneNetwork'})
+            elif path == '/api/export/json':
+                if not self.desktop_request():
+                    self.send(403, {'error': 'desktopOnly'})
+                    return
+                with LOCK:
+                    manifest = dict(version=provenance.VERSION, exportedUTC=provenance.utc(),
+                                    rows=STATE['rows'], records=STATE.get('records', []),
+                                    arriveStudy=STATE.get('arriveStudy'))
+                    payload = json.dumps(manifest, ensure_ascii=False, indent=2).encode()
+                self.send(200, payload, 'application/json', 'Behaviour-Record.json')
             elif path in ('/api/export/xlsx', '/api/export/csv', '/api/export/txt'):
                 extension = path.rsplit('/', 1)[1]
                 self.send(200, export_rows(extension), 'application/octet-stream', f'trials.{extension}')
@@ -478,7 +492,7 @@ class Handler(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError):
             return
         except Exception as error:
-            known = {'limit', 'invalidPlan', 'planRequired', 'fileError', 'headers',
+            known = {'duplicateTrial', 'mediaReadError', 'probeRequired', 'limit', 'invalidPlan', 'planRequired', 'fileError', 'headers',
                      'busy', 'chooseCamera', 'operationFailed', 'planChanged', 'needEncoder', 'invalidCapture',
                      'conversionFailed', 'desktopOnly', 'needTailscale', 'remoteUnavailable', 'usbDevice', 'usbTools',
                      'internetHelper', 'internetUnavailable'}
@@ -559,7 +573,10 @@ class Handler(BaseHTTPRequestHandler):
                 if index != body.get('index', index) or STATE['planRevision'] != body.get('revision', STATE['planRevision']):
                     raise ValueError('planChanged')
                 locale = body.get('locale', 'en')
-                JOB = {'id': secrets.token_hex(8), 'source': STATE['source'], 'index': index,
+                device = CLIENTS[STATE['source']]
+                camera = dict(model=dict(device.get('devices', [])).get(device.get('device')),
+                              mode=device.get('actual'), source=device.get('label'))
+                JOB = {'camera': camera, 'id': secrets.token_hex(8), 'source': STATE['source'], 'index': index,
                        'capture': dict(STATE['capture']), 'folder': str(video_folder()),
                        'locale': locale if locale in LOCALES else 'en',
                        'fileStem': filename({'row': STATE['rows'][index]}),
@@ -571,7 +588,7 @@ class Handler(BaseHTTPRequestHandler):
                 if STATE['rows'] and (study := STATE.get('arriveStudy')):
                     arrive_study.archive(DATA / 'arrive-archives', study, STATE['rows'])
                     study_patch['arriveStudy'] = arrive_study.new_study([]) if STATE.get('guided') else None
-                change_state(rows=rows, selected=0, planRevision=STATE['planRevision'] + 1, **study_patch)
+                change_state(rows=rows, records=[], selected=0, planRevision=STATE['planRevision'] + 1, **study_patch)
             elif action == 'restart':
                 if body.get('revision') != STATE['planRevision']:
                     raise ValueError('planChanged')
@@ -719,6 +736,7 @@ class Handler(BaseHTTPRequestHandler):
             elif settings['format'] != 'auto' or settings['sharpness']:
                 media_output.convert(temporary, converted, fmt, settings)
                 ready = converted
+            metadata = provenance.inspect_video(ready)
             with LOCK:
                 if not JOB or JOB['id'] != job_id:
                     if any(row.get('takeId') == job_id for row in STATE['rows']):
@@ -728,12 +746,17 @@ class Handler(BaseHTTPRequestHandler):
                 rows = list(STATE['rows'])
                 rows[job['index']] = {**preserve_take(job['row']), 'video': target.name, 'takeId': job_id, 'videoFolder': str(target.parent),
                                       'duration': elapsed}
+                created = []
                 try:
+                    record, created = provenance.publish(job, rows[job['index']], target, temporary, metadata, elapsed)
                     study_patch = {}
                     if study := STATE.get('arriveStudy'):
                         study_patch['arriveStudy'] = arrive_study.saved_take(study, job['index'], rows[job['index']])
-                    change_state(rows=rows, planRevision=STATE['planRevision'] + 1, **study_patch)
-                except OSError:
+                    change_state(rows=rows, records=[*STATE.get('records', []), record],
+                                 planRevision=STATE['planRevision'] + 1, **study_patch)
+                except Exception:
+                    for item in created:
+                        item.unlink(missing_ok=True)
                     target.unlink()
                     raise
                 JOB = None
@@ -793,6 +816,7 @@ def create_server(host, port, data, cert=None, key=None, addresses=None):
     (DATA / 'videos').mkdir(parents=True, exist_ok=True)
     STATE.pop('arriveStudy', None)
     STATE.pop('guided', None)
+    STATE.pop('records', None)
     if (DATA / 'sessao.json').exists():
         STATE.update(json.loads((DATA / 'sessao.json').read_text(encoding='utf-8')))
     STATE['source'] = ''

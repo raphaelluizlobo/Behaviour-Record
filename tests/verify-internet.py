@@ -1,5 +1,7 @@
 """Exercise the phone listener and resumable transfers without a public service."""
 import hashlib
+import subprocess
+import struct
 import json
 import secrets
 import sys
@@ -56,10 +58,14 @@ def main():
             api('plan', {'rows': [dict(analise='test', id='sample', stage='test', trial=1, dia=1)]})
             api('heartbeat', {'client':'mobile', 'label':'phone', 'ready':True})
             job = api('start', {})['job']['id']
-            first = b'x' * (4 * 1024 * 1024)
+            clip = Path(data) / 'fixture.mp4'
+            subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','color=size=64x64:rate=10',
+                            '-t','1','-c:v','libx264',str(clip)],check=True)
+            padding = 4 * 1024 * 1024 - clip.stat().st_size
+            first = clip.read_bytes() + struct.pack('>I4s', padding+3, b'free') + bytes(padding-8)
             last = b'end'
             headers = {'X-Job':job, 'X-Client':'mobile', 'X-Total':str(len(first) + len(last)),
-                       'Content-Type':'video/webm', 'X-Duration-Ms':'1200'}
+                       'Content-Type':'video/mp4', 'X-Duration-Ms':'1200'}
             def part(offset, body):
                 return api('video-part', body, {**headers, 'X-Offset':str(offset)})['offset']
             assert part(len(first), last) == 0
@@ -72,7 +78,7 @@ def main():
                 time.sleep(.05)
             else:
                 raise AssertionError('Upload never completed')
-            videos = list((Path(data) / 'videos').glob('*.webm'))
+            videos = list((Path(data) / 'videos').glob('*.mp4'))
             assert len(videos) == 1
             assert hashlib.sha256(videos[0].read_bytes()).digest() == hashlib.sha256(first+last).digest()
             assert api('video-part', first, {**headers, 'X-Offset':'0'})['saved']

@@ -1,4 +1,4 @@
-# Publication notes for version 0.15
+# Publication notes for version 0.16
 
 ## Software rights and dependencies
 
@@ -15,7 +15,7 @@ The author confirms sole authorship and ownership of the original code and has a
 | cloudflared | Apache-2.0. The Windows build includes the connector and its license. Review bundled Go component notices before distributing it. |
 | FFmpeg and ffprobe | Installed separately in the prepared ZIP workflow. License terms depend on build configuration. |
 
-Before authorizing a release, check redistribution notices for the exact Windows binaries. Validate the packaged application on a clean Windows system and perform the Linux hardware checks listed in the README. Retain version 0.15 until these checks and the release criteria for 1.0 are complete.
+Before authorizing a release, check redistribution notices for the exact Windows binaries. Validate the packaged application on a clean Windows system and perform the Linux hardware checks listed in the README. Retain version 0.16 until these checks and the release criteria for 1.0 are complete.
 
 [MIT license](https://opensource.org/license/mit) · [PyInstaller license](https://pyinstaller.org/en/stable/license.html) · [FFmpeg licensing](https://ffmpeg.org/legal.html) · [Zenodo GitHub metadata](https://help.zenodo.org/docs/github/describe-software/zenodo-json/)
 
