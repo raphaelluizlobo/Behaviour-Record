@@ -18,4 +18,3 @@ for name in ('a_vp8','b_avc','c_avc','d_vp8'):
     times=[float(t['best_effort_timestamp_time'])*1000 for t in probe['frames']]
     Path(__file__).with_name(name+'.json').write_text(json.dumps(dict(request_ms=ticks,encoded_ms=times)))
     writer.writerow([name,stream['codec_name'],hashlib.sha256(video.read_bytes()).hexdigest(),*measure(ticks),*measure(times)])
-
