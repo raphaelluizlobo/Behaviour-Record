@@ -77,7 +77,9 @@ async function main(){
   await pc("$('record').click()");
   await wait(pc,'Boolean(state.rows[1].video)');
   const second=await pc('state.rows[1].video');
-  const videos=await readdir(path.join(data,'data','videos'));
+  const files=await readdir(path.join(data,'data','videos'));
+  const videos=files.filter(file=>!file.endsWith('.json'));
+  for (const file of videos) assert.ok(files.includes(file+'.json'));
   assert.deepEqual(videos.sort(),[first,second].sort());
   const token=new URL(url).hash.slice(1);
   const base=new URL(url).origin;

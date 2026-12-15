@@ -21,7 +21,7 @@ def digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def inspect_video(path):
+def tools():
     encoder = media_output.ffmpeg_path()
     if not encoder:
         raise ValueError('needEncoder')
@@ -30,6 +30,11 @@ def inspect_video(path):
         probe = shutil.which('ffprobe')
     if not probe:
         raise ValueError('probeRequired')
+    return encoder, probe
+
+
+def inspect_video(path):
+    encoder, probe = tools()
     args = ['-v', 'error', '-protocol_whitelist', 'file,pipe', '-format_whitelist',
             'mov,matroska,webm,avi,asf', '-i', str(path)]
     options = dict(stdin=subprocess.DEVNULL, capture_output=True, check=True, timeout=3600,
@@ -41,7 +46,7 @@ def inspect_video(path):
         info = json.loads(result.stdout)
         video = info['streams'][0]
         decoded = subprocess.run([encoder, '-xerror', *args, '-map', '0:V:0', '-an',
-                                  '-progress', 'pipe:1', '-f', 'null', '-'], **options)
+                                  '-enc_time_base', 'demux', '-progress', 'pipe:1', '-f', 'null', '-'], **options)
         progress = dict(line.split('=', 1) for line in decoded.stdout.decode().splitlines() if '=' in line)
         count = int(progress['frame'])
         if count < 1 or decoded.stderr:
@@ -51,10 +56,10 @@ def inspect_video(path):
         raise ValueError('mediaReadError') from error
 
 
-def publish(job, row, target, source, metadata, elapsed):
+def publish(job, row, target, source, metadata, elapsed, converted):
     created = []
     try:
-        if target.suffix in ('.mp4', '.webm') and job['capture']['format'] == 'auto' and not job.get('native') and not job['capture']['sharpness']:
+        if not converted:
             original = target
             source_hash = metadata['sha256']
         else:

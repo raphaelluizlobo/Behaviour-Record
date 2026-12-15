@@ -1,4 +1,3 @@
-import hashlib
 import csv
 import io
 import hashlib
@@ -62,7 +61,9 @@ with server.create_server('127.0.0.1',0,base/'state') as api:
         assert any(s['codec_type']=='video' for s in info['streams'])
         assert any(s['codec_type']=='audio' for s in info['streams'])==sound
         print(fmt,info['format']['format_name'],[s['codec_name'] for s in info['streams']])
-    assert len(list(folder.iterdir()))==6
+    assert len(list(folder.glob('*.json')))==6
+    assert len(list(folder.glob('*.source')))==6
+    assert len(list(folder.iterdir()))==18
     assert list(csv.DictReader(io.StringIO(request('export/csv').decode('utf-8-sig'))))[0]['video_folder']==str(folder)
     assert json.loads((base/'state/sessao.json').read_text('utf-8'))['videoFolder']==str(folder)
     with patch('bluetooth_pan.addresses', return_value=[]):

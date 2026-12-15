@@ -145,7 +145,9 @@ async function main(){
   assert.deepEqual(await remote("request('state').then(r=>r.json()).then(s=>s.rows[1].previousVideos)"),[second]);
   assert.equal(await pc("request('restart','POST',JSON.stringify({revision:"+before+"})).then(()=>false).catch(()=>true)"),true);
   console.log("Previous, retake, cancellation, full restart and stale reset verified.");
-  const videos=await readdir(path.join(data,'data','videos'));
+  const files=await readdir(path.join(data,'data','videos'));
+  const videos=files.filter(file=>!file.endsWith('.json'));
+  for (const file of videos) assert.ok(files.includes(file+'.json'));
   assert.deepEqual(videos.sort(),[first,second,third].sort()); for(const v of videos){const seconds=Number(execFileSync("ffprobe",["-v","error","-show_entries","format=duration","-of","csv=p=0",path.join(data,"data","videos",v)]).toString()); assert.ok(seconds>1,"Recorded duration: "+seconds);}
   const token=new URL(url).hash.slice(1);
   const base=new URL(url).origin;

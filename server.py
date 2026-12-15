@@ -567,8 +567,7 @@ class Handler(BaseHTTPRequestHandler):
                 if STATE['source'] not in snapshot()['clients']:
                     raise ValueError('chooseCamera')
                 native = CLIENTS[STATE['source']].get('native', False)
-                if native and not media_output.ffmpeg_path():
-                    raise ValueError('needEncoder')
+                provenance.tools()
                 index = STATE['selected']
                 if index != body.get('index', index) or STATE['planRevision'] != body.get('revision', STATE['planRevision']):
                     raise ValueError('planChanged')
@@ -748,7 +747,7 @@ class Handler(BaseHTTPRequestHandler):
                                       'duration': elapsed}
                 created = []
                 try:
-                    record, created = provenance.publish(job, rows[job['index']], target, temporary, metadata, elapsed)
+                    record, created = provenance.publish(job, rows[job['index']], target, temporary, metadata, elapsed, ready == converted)
                     study_patch = {}
                     if study := STATE.get('arriveStudy'):
                         study_patch['arriveStudy'] = arrive_study.saved_take(study, job['index'], rows[job['index']])

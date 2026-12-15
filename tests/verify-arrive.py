@@ -2,6 +2,7 @@
 import io
 import json
 import secrets
+import subprocess
 import sys
 import tempfile
 import threading
@@ -60,7 +61,10 @@ def main():
             rejected(lambda:api('study-mode',{'guided':False,'study':study_id}))
             assert api('state')['job']['status']=='recording'
             api('stop',{})
-            raw=b'synthetic fixture'
+            fixture=root/'fixture.mp4'
+            subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','color=size=64x64:rate=10',
+                            '-t','5','-c:v','libx264',str(fixture)],check=True)
+            raw=fixture.read_bytes()
             rq=urllib.request.Request(origin+'/api/video',data=raw,headers={**authentic,'X-Client':'source','X-Job':job,'X-Duration-Ms':'5000','Content-Type':'video/mp4'})
             with urllib.request.urlopen(rq) as response:
                 row=json.load(response)['rows'][0]
