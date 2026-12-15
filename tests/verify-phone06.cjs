@@ -170,6 +170,8 @@ async function main(){
   await pc("post('capture',{sound:true,format:'mkv',mode:'24',zoom:125,sharpness:2,brightness:110,contrast:90,gain:2,saturation:80,left:20,right:10,top:25,bottom:5})");
   await wait(mobile,"state.capture.sound && $('mode').value==='24' && !cameraBusy && Boolean(stream)");
   await wait(mobile,"Math.abs(canvas.width/(video.videoWidth||1)-0.7)<0.01 && Math.abs(canvas.height/(video.videoHeight||1)-0.7)<0.01");
+  // Reconfiguration restarts camera warm-up before the desktop receives its status.
+  await wait(mobile,"cameraReady && !cameraBusy && Boolean(stream)");
   const size=await mobile("[canvas.width,canvas.height]");
   await wait(pc, "!$('record').disabled");
   await pc("$('record').click()");
