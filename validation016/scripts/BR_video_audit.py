@@ -50,7 +50,7 @@ def audit(row, base, ffprobe, ffmpeg, timeout, raw):
         out.update(codec=stream.get('codec_name'),width=stream.get('width'),height=stream.get('height'),pixel_format=stream.get('pix_fmt'),stream_duration_s=number(stream.get('duration')),container_duration_s=number(data.get('format',{}).get('duration')),reported_avg_fps=rate(stream.get('avg_frame_rate')),decoded_frames=len(frames),timestamp_count=len(valid),timestamp_missing=len(frames)-len(valid),nonpositive_intervals=sum(d<=0 for d in delta))
         if positive:
             out.update(median_interval_ms=1000*statistics.median(positive),p95_interval_ms=1000*percentile(positive,.95),max_interval_ms=1000*max(positive))
-        if target_fps and target_fps>0: out['gaps_gt_1_5_target_period']=sum(d>1.5/target_fps for d in delta)
+        if target_fps and target_fps>0: out['gaps_gt_1_5_target_period']=sum(d > 1.5/target_fps + 1e-9 for d in delta)
         if ts and ts[0] is not None and ts[-1] is not None:
             end=number(frames[-1].get('duration_time')) or number(frames[-1].get('pkt_duration_time'))
             if end is None and positive: end=statistics.median(positive)
@@ -61,7 +61,7 @@ def audit(row, base, ffprobe, ffmpeg, timeout, raw):
         if duration is not None:
             out['duration_source']=source
             if target is not None: out['duration_error_s']=duration-target; out['abs_duration_error_s']=abs(duration-target)
-        decode=run([ffmpeg,'-v','error','-xerror','-i',str(p),'-map','0:v:0','-f','null','-'],timeout)
+        decode=run([ffmpeg,'-v','error','-xerror','-i',str(p),'-map','0:v:0','-enc_time_base','demux','-f','null','-'],timeout)
         (raw/'decode_stderr.txt').write_text(decode.stderr,encoding='utf-8')
         out['decode_ok']=int(decode.returncode==0 and not decode.stderr.strip() and len(frames)>0)
         out['status']='ok' if out['decode_ok'] and not probe.stderr.strip() else 'decode_or_probe_warning'

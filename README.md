@@ -133,7 +133,7 @@ Use the toolbar below the preview to switch between effects, cropping, audio and
 
 **Record microphone** uses the microphone on the filming device. Leave it off for a silent trackless recording. Enable it before starting a take. For ultrasonic vocalizations or force measurements, use the protocol-specific acquisition hardware and keep its timestamps for alignment with the video.
 
-**Auto** uses the browser’s native recording format, normally MP4 or WebM. For explicit AVI, WMV, MP4, MOV, MKV, WebM or sharpening, the app uses a local FFmpeg installation with the corresponding encoders. It detects ffmpeg.exe beside the executable, on PATH or in a standard Gyan.FFmpeg WinGet installation. [FFmpeg for Windows](https://ffmpeg.org/download.html#build-windows)
+**Auto** uses the browser’s native recording format, normally MP4 or WebM. For desktop output frames at least 1080 pixels high, the browser now prefers VP8/WebM when supported. Select MP4 explicitly if required by downstream software. This converts on save and keeps the uploaded .source bytes. The app requests a canvas frame after each video-driven paint on browsers supporting manual capture. It preserves variable frame timing. For explicit AVI, WMV, MP4, MOV, MKV, WebM or sharpening, the app uses a local FFmpeg installation with the corresponding encoders. It detects ffmpeg.exe beside the executable, on PATH or in a standard Gyan.FFmpeg WinGet installation. [FFmpeg for Windows](https://ffmpeg.org/download.html#build-windows)
 
 ## Phone connection
 

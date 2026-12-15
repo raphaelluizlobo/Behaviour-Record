@@ -2,6 +2,10 @@
 
 ## 0.16 — unreleased
 
+- Add explicit 720p30, warmup, image checks and measured preview rate. Include per-take timestamp diagnostics.
+- Request frames after drawing and bypass neutral filters. Prefer VP8 on desktop at 1080p and above to reduce startup stalls. Preserve explicit output choices.
+- Audit decoded video at the demuxer time base. Retain strict error checks and count intervals strictly above 1.5 target periods with nanosecond rounding tolerance.
+
 - Reject duplicate trial keys in imported plans and verify decoded video before saving.
 - Record SHA-256 digests, camera context, timestamps, media properties and take relationships in adjacent JSON files. Retain uploads when converting.
 - Export a desktop JSON manifest with the plan, recording history and active study. Recording requires FFmpeg and ffprobe.

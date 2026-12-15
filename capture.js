@@ -129,7 +129,9 @@ function paintSource(settings) {
   }
   const brightness = settings.brightness / 100 * Math.pow(10, settings.gain / 20);
   ctx.save();
-  ctx.filter = 'brightness(' + brightness + ') contrast(' + settings.contrast + '%) saturate(' + settings.saturation + '%)';
+  if (brightness !== 1 || settings.contrast !== 100 || settings.saturation !== 100) {
+    ctx.filter = 'brightness(' + brightness + ') contrast(' + settings.contrast + '%) saturate(' + settings.saturation + '%)';
+  }
   ctx.drawImage(video, w * settings.left / 100 + (regionW - sw) / 2,
     h * settings.top / 100 + (regionH - sh) / 2, sw, sh, 0, 0, width, height);
   ctx.restore();

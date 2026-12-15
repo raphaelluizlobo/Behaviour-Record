@@ -245,11 +245,32 @@ function monitorCamera() {
   }, 250);
 }
 
+let manualTrack;
+let backgroundTimer;
+
+function paintFrame() {
+  previewFrames++;
+  draw();
+  manualTrack?.requestFrame();
+}
+
+// Hidden tabs may suspend presentation callbacks even while the camera decodes.
+function monitorBackground(track) {
+  const fps = track.getSettings().frameRate || frameRateTarget;
+  let decoded;
+  backgroundTimer = setInterval(() => {
+    if (!document.hidden || !stream || video.readyState < 2) return;
+    const current = video.getVideoPlaybackQuality?.().totalVideoFrames;
+    if (current && current === decoded) return;
+    decoded = current;
+    paintFrame();
+  }, 1000 / fps);
+}
+
 function schedulePaint(generation) {
   const paint = () => {
     if (!stream || generation !== paintGeneration) return;
-    previewFrames++;
-    draw();
+    if (!document.hidden) paintFrame();
     schedulePaint(generation);
   };
   if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(paint);
@@ -310,6 +331,7 @@ async function openCamera(deviceId) {
     $('devices').hidden = devices.length < 2;
     schedulePaint(paintGeneration);
     monitorCamera();
+    monitorBackground(track);
   } catch (error) {
     closeCamera();
     throw error;
@@ -321,6 +343,7 @@ async function openCamera(deviceId) {
 
 function closeCamera() {
   clearInterval(monitorTimer);
+  clearInterval(backgroundTimer);
   cameraReady = false;
   paintGeneration++;
   stream?.getTracks().forEach(track => track.stop());
@@ -348,13 +371,25 @@ async function begin(job) {
     recordedJob = job;
     draw();
     // Paint is already paced by video frames. Avoid a second sampling clock.
-    capture = canvas.captureStream();
+    if (window.CanvasCaptureMediaStreamTrack?.prototype.requestFrame) {
+      capture = canvas.captureStream(0);
+      manualTrack = capture.getVideoTracks()[0];
+    } else {
+      capture = canvas.captureStream();
+    }
     microphone?.getAudioTracks().forEach(track => capture.addTrack(track));
     const types = job.capture?.sound
       ? ['video/mp4;codecs=avc1.420034,mp4a.40.2', 'video/webm;codecs=vp8,opus', 'video/mp4', 'video/webm']
       : ['video/mp4;codecs=avc1.420034', 'video/mp4', 'video/webm;codecs=vp8', 'video/webm'];
+    // Desktop H.264 initialization can stall the first frames at 1080p.
+    // Keep the requested output format separate from the browser encoder.
+    if (cameraLabel === 'computer' && canvas.height >= 1080) {
+      const vp8 = types.findIndex(type => type.includes('codecs=vp8'));
+      if (vp8 > 0) types.unshift(...types.splice(vp8, 1));
+    }
     const mimeType = types.find(type => MediaRecorder.isTypeSupported(type));
-    const recording = new MediaRecorder(capture, {mimeType, videoBitsPerSecond: 6_000_000});
+    const options = {mimeType, videoBitsPerSecond: 6_000_000};
+    const recording = new MediaRecorder(capture, options);
     let started;
     recording.onstart = () => { recordingClock = started = performance.now(); };
     const chunks = [];
@@ -363,6 +398,7 @@ async function begin(job) {
     };
     recording.onerror = event => report(t('recordFailed'));
     recording.onstop = () => {
+      manualTrack = undefined;
       capture.getTracks().forEach(track => track.stop());
       recorder = undefined;
       recordedJob = undefined;
@@ -378,6 +414,7 @@ async function begin(job) {
     post('started', {id: job.id, client}).catch(error => report(error.message));
   } catch (error) {
     microphone?.getTracks().forEach(track => track.stop());
+    manualTrack = undefined;
     capture?.getTracks().forEach(track => track.stop());
     recordedJob = undefined;
     report(error.message);
