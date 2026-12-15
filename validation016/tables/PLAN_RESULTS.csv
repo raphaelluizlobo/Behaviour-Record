@@ -1,0 +1,21 @@
+plan,check,rows,status
+OF,JavaScript plan plus Python normalization,20,PASS
+OF,csv plan round trip,20,PASS
+OF,xlsx plan round trip,20,PASS
+OF,txt plan round trip,20,PASS
+EPM,JavaScript plan plus Python normalization,20,PASS
+EPM,csv plan round trip,20,PASS
+EPM,xlsx plan round trip,20,PASS
+EPM,txt plan round trip,20,PASS
+NOR,JavaScript plan plus Python normalization,40,PASS
+NOR,csv plan round trip,40,PASS
+NOR,xlsx plan round trip,40,PASS
+NOR,txt plan round trip,40,PASS
+MWM,JavaScript plan plus Python normalization,400,PASS
+MWM,csv plan round trip,400,PASS
+MWM,xlsx plan round trip,400,PASS
+MWM,txt plan round trip,400,PASS
+FC,JavaScript plan plus Python normalization,60,PASS
+FC,csv plan round trip,60,PASS
+FC,xlsx plan round trip,60,PASS
+FC,txt plan round trip,60,PASS

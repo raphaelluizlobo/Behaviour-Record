@@ -1,0 +1,5 @@
+csv duplicate rejected
+xlsx duplicate rejected
+txt duplicate rejected
+Rollback after state failure: no media, source or sidecar left
+Same-job retry and source recovery passed

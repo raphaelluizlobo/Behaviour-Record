@@ -1,0 +1,6 @@
+plan 200
+heartbeat 200
+start 200
+video 400
+video 200
+PASS: loopback premature EOF, no partial file, same-job retry byte identical

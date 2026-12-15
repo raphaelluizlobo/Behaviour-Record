@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.16 — unreleased
+
+- Reject duplicate trial keys in imported plans and verify decoded video before saving.
+- Record SHA-256 digests, camera context, timestamps, media properties and take relationships in adjacent JSON files. Retain uploads when converting.
+- Export a desktop JSON manifest with the plan, recording history and active study. Recording requires FFmpeg and ffprobe.
+- Add regression coverage for real media transfers, metadata and original preservation. See validation016 for synthetic verification.
+
 ## 0.15
 
 Feature inventory for the 0.15 snapshot. Earlier versions introduced some of these features.

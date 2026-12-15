@@ -1,0 +1,5 @@
+CDP http://127.0.0.1:62563
+Sixteen languages checked
+Error: Timed out: ()=>browser(expression)
+    at until (<HOME>\Documents\Codex\2026-12-10\quero-continuar-neste-computador-o-desenvolvimento\work\BR-validation\tests\verify-behaviour.cjs:12:9)
+    at async main (<HOME>\Documents\Codex\2026-12-10\quero-continuar-neste-computador-o-desenvolvimento\work\BR-validation\tests\verify-behaviour.cjs:79:3)

@@ -1,0 +1,12 @@
+Exception in thread Thread-1 (serve_forever):
+mp4 mov,mp4,m4a,3gp,3g2,mj2 ['h264', 'aac']
+mov mov,mp4,m4a,3gp,3g2,mj2 ['h264', 'aac']
+mkv matroska,webm ['h264', 'aac']
+avi avi ['mpeg4', 'mp3']
+wmv asf ['wmv2']
+webm matroska,webm ['vp9', 'opus']
+Traceback (most recent call last):
+  File "<HOME>\Documents\Codex\2026-12-10\quero-continuar-neste-computador-o-desenvolvimento\work\BR-validation\tests\verify-outputs06.py", line 64, in <module>
+    assert len(list(folder.glob('*.json')))==6
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

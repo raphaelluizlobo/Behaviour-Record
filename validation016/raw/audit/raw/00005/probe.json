@@ -1,0 +1,165 @@
+{
+    "frames": [
+        {
+            "best_effort_timestamp_time": "0.000000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.033000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.067000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.100000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.133000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.167000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.200000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.233000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.267000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.300000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.333000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.367000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.400000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.433000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.467000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.500000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.533000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.567000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.600000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.633000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.667000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.700000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.733000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.767000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.800000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.833000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.867000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.900000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.933000",
+            "duration_time": "0.033000"
+        },
+        {
+            "best_effort_timestamp_time": "0.967000",
+            "duration_time": "0.033000"
+        }
+    ],
+    "streams": [
+        {
+            "codec_name": "vp9",
+            "width": 160,
+            "height": 90,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "30/1",
+            "disposition": {
+                "default": 1,
+                "dub": 0,
+                "original": 0,
+                "comment": 0,
+                "lyrics": 0,
+                "karaoke": 0,
+                "forced": 0,
+                "hearing_impaired": 0,
+                "visual_impaired": 0,
+                "clean_effects": 0,
+                "attached_pic": 0,
+                "timed_thumbnails": 0,
+                "non_diegetic": 0,
+                "captions": 0,
+                "descriptions": 0,
+                "metadata": 0,
+                "dependent": 0,
+                "still_image": 0,
+                "multilayer": 0
+            },
+            "tags": {
+                "ENCODER": "Lavc63.24.100 libvpx-vp9",
+                "HANDLER_NAME": "VideoHandler",
+                "DURATION": "00:00:01.000000000"
+            }
+        }
+    ],
+    "format": {
+        "duration": "1.000000",
+        "tags": {
+            "ENCODER": "Lavf63.16.100"
+        }
+    }
+}

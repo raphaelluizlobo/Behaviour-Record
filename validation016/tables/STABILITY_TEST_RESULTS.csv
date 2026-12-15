@@ -1,0 +1,24 @@
+plan,check,status,detail
+OF,duplicate JS ID rejected,PASS,
+OF,retake original retained and linked,PASS,
+OF,reload session,PASS,
+EPM,duplicate JS ID rejected,PASS,
+EPM,retake original retained and linked,PASS,
+EPM,reload session,PASS,
+NOR,duplicate JS ID rejected,PASS,
+NOR,retake original retained and linked,PASS,
+NOR,reload session,PASS,
+MWM,duplicate JS ID rejected,PASS,
+MWM,retake original retained and linked,PASS,
+MWM,reload session,PASS,
+FC,duplicate JS ID rejected,PASS,
+FC,retake original retained and linked,PASS,
+FC,reload session,PASS,
+FC,invalid headers rejected,PASS,headers
+FC,exact duplicate import rejected,PASS,duplicateTrial
+FC,truncated upload rejected,PASS,fileError
+FC,partial cleaned and old row preserved,PASS,
+FC,folder switch retains link,PASS,
+FC,missing BORIS input rejected,PASS,mediaReadError
+FC,invalid auto MP4 rejected,PASS,mediaReadError
+FC,corrupt BORIS input rejected,PASS,mediaReadError

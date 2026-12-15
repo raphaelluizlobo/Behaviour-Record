@@ -1,0 +1,5 @@
+CDP http://127.0.0.1:61943
+connected
+Error: Timed out: ()=>browser(expression)
+    at until (<HOME>\Documents\Codex\2026-12-10\quero-continuar-neste-computador-o-desenvolvimento\work\BR-validation\tests\verify.cjs:12:9)
+    at async main (<HOME>\Documents\Codex\2026-12-10\quero-continuar-neste-computador-o-desenvolvimento\work\BR-validation\tests\verify.cjs:78:3)

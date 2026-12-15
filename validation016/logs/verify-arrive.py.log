@@ -1,0 +1,24 @@
+Exception in thread Thread-1 (serve_forever):
+Traceback (most recent call last):
+  File ".\tests\verify-arrive.py", line 111, in <module>
+    main()
+    ~~~~^^
+  File ".\tests\verify-arrive.py", line 65, in main
+    with urllib.request.urlopen(rq) as response:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "<HOME>\Documents\Codex\2026-12-10\quero-continuar-neste-computador-o-desenvolvimento\work\Projetos-Raphael\Behaviour-Record\work\toolchain\python313\tools\Lib\urllib\request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>\Documents\Codex\2026-12-10\quero-continuar-neste-computador-o-desenvolvimento\work\Projetos-Raphael\Behaviour-Record\work\toolchain\python313\tools\Lib\urllib\request.py", line 495, in open
+    response = meth(req, response)
+  File "<HOME>\Documents\Codex\2026-12-10\quero-continuar-neste-computador-o-desenvolvimento\work\Projetos-Raphael\Behaviour-Record\work\toolchain\python313\tools\Lib\urllib\request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "<HOME>\Documents\Codex\2026-12-10\quero-continuar-neste-computador-o-desenvolvimento\work\Projetos-Raphael\Behaviour-Record\work\toolchain\python313\tools\Lib\urllib\request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "<HOME>\Documents\Codex\2026-12-10\quero-continuar-neste-computador-o-desenvolvimento\work\Projetos-Raphael\Behaviour-Record\work\toolchain\python313\tools\Lib\urllib\request.py", line 466, in _call_chain
+    result = func(*args)
+  File "<HOME>\Documents\Codex\2026-12-10\quero-continuar-neste-computador-o-desenvolvimento\work\Projetos-Raphael\Behaviour-Record\work\toolchain\python313\tools\Lib\urllib\request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 400: Bad Request

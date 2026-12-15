@@ -1,0 +1,9 @@
+case_id,arm,path,target_duration_s,target_fps
+mp4,synthetic,../raw/converted.mp4,1,30
+mov,synthetic,../raw/converted.mov,1,30
+avi,synthetic,../raw/converted.avi,1,30
+wmv,synthetic,../raw/converted.wmv,1,30
+webm,synthetic,../raw/converted.webm,1,30
+mkv,synthetic,../raw/converted.mkv,1,30
+invalid,control,../raw/invalid.mp4,1,30
+missing,control,../raw/missing.mp4,1,30

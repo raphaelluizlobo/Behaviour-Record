@@ -1,0 +1,30 @@
+{
+  "timestamp_utc": "2026-12-15T00:32:56.010636+00:00",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.13.13 (tags/v3.13.13:01104ce, Apr  7 2026, 19:25:48) [MSC v.1944 64 bit (AMD64)]",
+  "tools": {
+    "ffmpeg": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 9.1-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers"
+  },
+  "manifest_sha256": "a6754a9f8958436342f83fa98c42b27a089a5d4fd33cc528be9e7a31ff545548",
+  "summary": [
+    {
+      "arm": "control",
+      "n_expected": 2,
+      "n_ok": 0,
+      "n_not_ok": 2,
+      "n_duration_measured_ok": 0,
+      "median_abs_duration_error_s": null
+    },
+    {
+      "arm": "synthetic",
+      "n_expected": 6,
+      "n_ok": 6,
+      "n_not_ok": 0,
+      "n_duration_measured_ok": 6,
+      "median_abs_duration_error_s": 0.0
+    }
+  ],
+  "duplicate_hash_counts": {},
+  "limitations": "Encoded media timestamps are not independently measured acquisition timestamps; gaps are flags, not proven dropped frames. Synthetic fixtures do not validate Behaviour Record."
+}

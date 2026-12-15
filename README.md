@@ -2,6 +2,18 @@
 
 Record behavioral experiments and keep each video linked to its animal, stage, day, and trial. Use a computer camera or pair a phone by QR code to film or control the recorder. Export trial records for analysis in ANY-maze, EthoVision XT, or BORIS.
 
+## 0.16 local development build
+
+The published [0.15 archive](https://doi.org/10.5281/zenodo.25207609) remains available. Version 0.16 is unpublished. Back up the existing session before switching builds. Both Windows launchers use the same local application data directory.
+
+### Scientific traceability
+
+- Install FFmpeg and ffprobe before recording. Saving now probes the video and decodes its video stream before accepting a take, including in Auto mode. Allow extra processing time for long recordings. If verification fails, retain the browser download for recovery and retry. An incomplete or invalid upload cannot replace a completed take.
+- Keep each video with its adjacent .json file. The record contains the five trial identifiers, take ID, preceding take when available, UTC times, capture settings, reported camera information, codec, dimensions, frame rates, decoded frame count and SHA-256. Device details depend on the browser. Stream timing and host clock readings are distinct from calibrated sensor timing.
+- After server conversion, the .source file preserves the uploaded bytes and may require as much additional space as the upload. Copy it with the original media extension for playback. Auto pass-through uses the video itself as the source. Browser overlays and cropping may already be present. Retained uploads can contain uncropped imagery and audio. Restrict access accordingly.
+- On the desktop choose **Export → JSON · SHA-256** before replacing a plan. The file contains current rows, all new take records for that plan and the active ARRIVE study including edit history. It may contain local paths, device labels and reviewer notes. Historical recordings retain their existing data. Missing historical hashes are never inferred. Compare a fresh SHA-256 digest with the stored value to detect changes. These editable records are not signed.
+- CSV, TXT and XLSX imports now reject identical analysis, ID, stage, day and trial combinations after trimming whitespace. Repeated subjects remain valid across distinct combinations.
+
 ## Interface languages
 
 Open **Language** at the top of the window. Each device remembers its own selection. The 16 options are English (United States), Portuguese (Brazil), Portuguese (Portugal), Spanish, French, German, Italian, Dutch, Simplified Chinese, Japanese, Korean, Hindi, Arabic, Russian, Bengali, and Vietnamese.
@@ -19,7 +31,7 @@ Open **Language** at the top of the window. Each device remembers its own select
    ```
 
 4. Allow camera access when Edge prompts you. To open the recorder again, run the last command from the same folder.
-5. For video conversion and BORIS export, install FFmpeg and ffprobe with `winget install --id Gyan.FFmpeg -e`, then reopen PowerShell. To pair a phone across different networks, run `.\.venv\Scripts\python.exe bundle_internet.py work/toolchain` from the project folder and restart the recorder.
+5. For recording, media verification and BORIS export, install FFmpeg and ffprobe with `winget install --id Gyan.FFmpeg -e`, then reopen PowerShell. To pair a phone across different networks, run `.\.venv\Scripts\python.exe bundle_internet.py work/toolchain` from the project folder and restart the recorder.
 
 **Portable Windows package.** If you received the portable package, extract the entire folder and open **Behaviour Record 0.16.exe**. Keep the bundled utilities alongside the executable.
 
