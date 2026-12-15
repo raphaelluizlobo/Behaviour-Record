@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.16 — unreleased
+## 0.16 — 2026-12-15
 
 - Flush the session before replacement and avoid reusing a name associated with retained source or metadata files.
 - Add a read-only recording reconciliation tool and [audit notes](validation016/final-audit/README.md).

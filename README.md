@@ -2,9 +2,9 @@
 
 Record behavioral experiments and keep each video linked to its animal, stage, day, and trial. Use a computer camera or pair a phone by QR code to film or control the recorder. Export trial records for analysis in ANY-maze, EthoVision XT, or BORIS.
 
-## 0.16 local development build
+## Version 0.16
 
-The published [0.15 archive](https://doi.org/10.5281/zenodo.25207609) remains available. Version 0.16 is unpublished. Back up the existing session before switching builds. Both Windows launchers use the same local application data directory.
+The published [0.15 archive](https://doi.org/10.5281/zenodo.25207609) remains available. Back up the existing session before switching builds. Both Windows launchers use the same local application data directory.
 
 ### Camera checks
 
@@ -192,4 +192,4 @@ The original Behaviour Record code is available under the [MIT License](LICENSE)
 
 ARRIVE 2.0 mode helps researchers document their decisions, including inclusion and exclusion criteria. The researcher defines the criteria, records occurrences and explains exclusions. Completing the form does not establish full compliance with the [ARRIVE guidelines](https://arriveguidelines.org/arrive-guidelines). Review the study and manuscript against the guidelines before submission.
 
-The Linux source launcher is provided. Physical camera acquisition, phone pairing, audio, browser permissions and a full recording-to-export session still require validation on representative Linux systems. Automated export checks exercise generated files. Compatibility with a specific installed analysis program should be checked using a pilot trial. The software records and organizes video for downstream analysis.
+Source launchers are available for Linux and macOS. The 14 automated scripts passed on Windows. See the [audit report](validation016/final-audit/README.md). macOS hardware workflows remain unvalidated. Physical camera acquisition, phone pairing, audio, browser permissions and a full recording-to-export session still require validation on representative Linux systems. All three formats passed file checks. BORIS 10.0.2 also read the project and played the 20 test clips. Compatibility with a specific installed analysis program should be checked using a pilot trial. The software records and organizes video for downstream analysis.
