@@ -1,0 +1,11 @@
+Software,Version_or_reference,Evidence,Documented_function,Acquisition_comparison,Source
+Behaviour Record,0.15,source and synthetic tests,Plan-linked acquisition and retakes with structured study workbook,NOT_RUN,https://github.com/raphaelluizlobo/Behaviour-Record/tree/v0.15
+MultiCam Recorder,repository snapshot,README,Grouped and scheduled recording from USB or Basler devices with JSON metadata,NOT_RUN,https://github.com/raqueladaia/MultiCam-Recorder
+OBS Studio,unspecified,official guide,Scenes and sources for video recording,NOT_RUN,https://obsproject.com/kb/quick-start-guide
+REVEALS,publication PMC11486610,methods paper,USB3 multicamera acquisition with frame timing and AVI output,NOT_RUN,https://pmc.ncbi.nlm.nih.gov/articles/PMC11486610/
+Bonsai,unspecified,official tutorial,Visual workflows for acquiring and saving video,NOT_RUN,https://bonsai-rx.org/docs/tutorials/acquisition.html
+PiRATeMC,publication PMC10487299,methods paper,Raspberry Pi camera clusters and TTL synchronization,NOT_RUN,https://pmc.ncbi.nlm.nih.gov/articles/PMC10487299/
+Motif,unspecified,vendor,Synchronized recording with metadata across cameras,NOT_RUN,https://loopbio.com/recording/
+ANY-maze,unspecified,vendor guide,Tracking from prerecorded video,NOT_RUN,https://www.any-maze.com/support/guides/tracking-in-pre-recorded-videos/
+EthoVision XT,19,vendor documentation,Trial control and subject detection,NOT_RUN,https://noldus.com/shared/resources/book/noldus-product-documentation/chapter/ethovision-xt/page/ethovision-xt-19-trial-control-and-subject-detection
+BORIS,10.0.2 local build 20261013,official guide and native project reader,Media observations and manual event coding,NOT_RUN,https://www.boris.unito.it/user_guide/observations/

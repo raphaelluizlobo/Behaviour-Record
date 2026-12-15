@@ -1,0 +1,11 @@
+﻿case_id,arm,path,target_duration_s,target_fps,status,error,size_bytes,sha256,codec,width,height,pixel_format,stream_duration_s,container_duration_s,observed_span_s,duration_source,duration_error_s,abs_duration_error_s,reported_avg_fps,decoded_frames,timestamp_count,timestamp_missing,nonpositive_intervals,median_interval_ms,p95_interval_ms,max_interval_ms,gaps_gt_1_5_target_period,decode_ok
+mp4,synthetic,../raw/converted.mp4,1,30,ok,,24176,4c12a5ff2d1c5b2102ab95ec64a9e22e36e3879f525bc5711c3bfb0911f83c2d,h264,160,90,yuv420p,1.0,1.0,1.0,stream_duration,0.0,0.0,30.0,30,30,0,0,33.333,33.33400000000007,33.33400000000009,0,1
+mov,synthetic,../raw/converted.mov,1,30,ok,,24123,464d48df4e78d142494fe51c22c2f7d572cb9fc3f1d281564813112bedeb1a12,h264,160,90,yuv420p,1.0,1.0,1.0,stream_duration,0.0,0.0,30.0,30,30,0,0,33.333,33.33400000000007,33.33400000000009,0,1
+avi,synthetic,../raw/converted.avi,1,30,ok,,119200,78a2830a69b29780f7623174a15196fcae142d3c41432b6ad09e40c9cb2004a9,mpeg4,160,90,yuv420p,1.0,1.0,1.0,stream_duration,0.0,0.0,30.0,30,30,0,0,33.333,33.33400000000007,33.33400000000009,0,1
+wmv,synthetic,../raw/converted.wmv,1,30,ok,,128731,fab06101edfe4b189aaa7df0541df2e0498ff30149f58645e49ff1e38ae0c161,wmv2,160,90,yuv420p,1.0,1.0,1.0,stream_duration,0.0,0.0,30.0,30,30,0,0,33.00000000000003,34.00000000000003,34.00000000000003,0,1
+webm,synthetic,../raw/converted.webm,1,30,ok,,30124,49d7b5980130abfe14a58ba607119883f1830c294dc45d80732bc1fc38158c03,vp9,160,90,yuv420p,,1.0,1.0,timestamp_span_estimate,0.0,0.0,30.0,30,30,0,0,33.00000000000003,34.00000000000003,34.00000000000003,0,1
+mkv,synthetic,../raw/converted.mkv,1,30,ok,,23821,8078987a3a6230f1106f9242b75eb8ecd8622542e25599348ae01e24da8e3247,h264,160,90,yuv420p,,1.0,1.0,timestamp_span_estimate,0.0,0.0,30.0,30,30,0,0,33.00000000000003,34.00000000000003,34.00000000000003,0,1
+invalid,control,../raw/invalid.mp4,1,30,error,"ffprobe exit 1: [mov,mp4,m4a,3gp,3g2,mj2 @ 000002408ba62700] moov atom not found
+.\validation\fixtures\..\raw\invalid.mp4: Invalid data found when processing input
+",7,f1234d75178d892a133a410355a5a990cf75d2f33eba25d575943d4df632f3a4,,,,,,,,,,,,,,,,,,,,
+missing,control,../raw/missing.mp4,1,30,error,.\validation\fixtures\..\raw\missing.mp4,,,,,,,,,,,,,,,,,,,,,,

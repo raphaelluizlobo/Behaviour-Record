@@ -1,0 +1,9 @@
+profile,check,rows,status
+anymaze,OF fields and video references,20,PASS
+ethovision,OF fields and video references,20,PASS
+boris,OF fields and video references,20,PASS
+anymaze,native import and playback,,NOT_RUN
+ethovision,native import and playback,,NOT_RUN
+boris,10.0.2 native open_project_json and CLI integrity,20,PASS
+boris,GUI playback and behavioral coding,,NOT_RUN
+boris,bundled libmpv headless playback,20,PASS

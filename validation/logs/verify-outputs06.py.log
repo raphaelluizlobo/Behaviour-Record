@@ -1,0 +1,9 @@
+mp4 mov,mp4,m4a,3gp,3g2,mj2 ['h264', 'aac']
+mov mov,mp4,m4a,3gp,3g2,mj2 ['h264', 'aac']
+mkv matroska,webm ['h264', 'aac']
+avi avi ['mpeg4', 'mp3']
+wmv asf ['wmv2']
+webm matroska,webm ['vp9', 'opus']
+Bluetooth PAN selection and native MOV upload, crop, duration, silent output and retry passed.
+Six recording locales accepted and distinct captioned frames decoded.
+Folder persistence, six video containers, silent and audio tracks, export path, USB and Tailscale command-flow checks passed.

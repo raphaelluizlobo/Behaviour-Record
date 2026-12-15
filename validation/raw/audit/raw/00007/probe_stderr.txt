@@ -1,0 +1,2 @@
+[mov,mp4,m4a,3gp,3g2,mj2 @ 000002408ba62700] moov atom not found
+.\validation\fixtures\..\raw\invalid.mp4: Invalid data found when processing input

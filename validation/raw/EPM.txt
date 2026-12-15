@@ -1,0 +1,21 @@
+﻿analysis	id	stage	trial	day	video	video_folder	duration_seconds
+EPM	0008	Maze	1	1	EPM_0008_Maze_D1_T1 (2).mp4	work\sim\EPM\vídeos	1.0
+EPM	0007	Maze	1	1	EPM_0007_Maze_D1_T1.mp4	work\sim\EPM\vídeos	1.0
+EPM	0002	Maze	1	1	EPM_0002_Maze_D1_T1.mp4	work\sim\EPM\vídeos	1.0
+EPM	0019	Maze	1	1	EPM_0019_Maze_D1_T1.mp4	work\sim\EPM\vídeos	1.0
+EPM	0010	Maze	1	1	EPM_0010_Maze_D1_T1.mp4	work\sim\EPM\vídeos	1.0
+EPM	0016	Maze	1	1	EPM_0016_Maze_D1_T1.mp4	work\sim\EPM\vídeos	1.0
+EPM	0005	Maze	1	1	EPM_0005_Maze_D1_T1.mp4	work\sim\EPM\vídeos	1.0
+EPM	0012	Maze	1	1	EPM_0012_Maze_D1_T1.mp4	work\sim\EPM\vídeos	1.0
+EPM	0017	Maze	1	1	EPM_0017_Maze_D1_T1.mp4	work\sim\EPM\vídeos	1.0
+EPM	0015	Maze	1	1	EPM_0015_Maze_D1_T1.mp4	work\sim\EPM\vídeos	1.0
+EPM	0014	Maze	1	1	EPM_0014_Maze_D1_T1.mp4	work\sim\EPM\vídeos	1.0
+EPM	0009	Maze	1	1	EPM_0009_Maze_D1_T1.mp4	work\sim\EPM\vídeos	1.0
+EPM	0013	Maze	1	1	EPM_0013_Maze_D1_T1.mp4	work\sim\EPM\vídeos	1.0
+EPM	0011	Maze	1	1	EPM_0011_Maze_D1_T1.mp4	work\sim\EPM\vídeos	1.0
+EPM	Á01	Maze	1	1	EPM_Á01_Maze_D1_T1.mp4	work\sim\EPM\vídeos	1.0
+EPM	0018	Maze	1	1	EPM_0018_Maze_D1_T1.mp4	work\sim\EPM\vídeos	1.0
+EPM	0004	Maze	1	1	EPM_0004_Maze_D1_T1.mp4	work\sim\EPM\vídeos	1.0
+EPM	0020	Maze	1	1	EPM_0020_Maze_D1_T1.mp4	work\sim\EPM\vídeos	1.0
+EPM	0003	Maze	1	1	EPM_0003_Maze_D1_T1.mp4	work\sim\EPM\vídeos	1.0
+EPM	0006	Maze	1	1	EPM_0006_Maze_D1_T1.mp4	work\sim\EPM\vídeos	1.0

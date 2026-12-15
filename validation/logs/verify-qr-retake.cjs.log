@@ -1,0 +1,3 @@
+CDP http://127.0.0.1:64036
+Previous, retake, cancellation, full restart and stale reset verified.
+{"videos":[".\\work\\verification-C5DKfJ\\data\\videos\\Morris_Water_Maze_-_MWM_ID0001_Acquisition_D1_T1 (2).mp4",".\\work\\verification-C5DKfJ\\data\\videos\\Morris_Water_Maze_-_MWM_ID0001_Acquisition_D1_T1.mp4",".\\work\\verification-C5DKfJ\\data\\videos\\Morris_Water_Maze_-_MWM_ID0001_Acquisition_D1_T2.mp4"],"checks":"camera and remote control in both directions, 3 file formats, auth"}

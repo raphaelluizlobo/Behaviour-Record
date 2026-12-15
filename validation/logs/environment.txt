@@ -1,0 +1,22 @@
+d70df90f463fc4925be1059550b487dd43344d56
+d70df90f463fc4925be1059550b487dd43344d56
+2026-12-15T00:04:45.2413536Z
+Python 3.13.13
+altgraph==0.17.5
+cffi==2.1.1
+cryptography==49.0.0
+et_xmlfile==2.0.0
+openpyxl==3.1.5
+packaging==26.4
+pefile==2024.8.26
+pycparser==3.12
+pyinstaller==6.19.0
+pyinstaller-hooks-contrib==2026.11
+pywin32-ctypes==0.2.3
+setuptools==84.2.1
+v24.11.1
+ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+ffprobe version 9.1-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers
+159.0.4402.55
+AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD
+34282393600

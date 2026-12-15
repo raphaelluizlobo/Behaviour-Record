@@ -1,0 +1,174 @@
+{
+    "frames": [
+        {
+            "best_effort_timestamp_time": "0.000000",
+            "duration_time": "0.033333",
+            "side_data_list": [
+                {
+                    "side_data_type": "H.26[45] User Data Unregistered SEI message"
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "0.033333",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.066667",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.100000",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.133333",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.166667",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.200000",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.233333",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.266667",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.300000",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.333333",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.366667",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.400000",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.433333",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.466667",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.500000",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.533333",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.566667",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.600000",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.633333",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.666667",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.700000",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.733333",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.766667",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.800000",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.833333",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.866667",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.900000",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.933333",
+            "duration_time": "0.033333"
+        },
+        {
+            "best_effort_timestamp_time": "0.966667",
+            "duration_time": "0.033333"
+        }
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "width": 160,
+            "height": 90,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "30/1",
+            "duration": "1.000000",
+            "disposition": {
+                "default": 1,
+                "dub": 0,
+                "original": 0,
+                "comment": 0,
+                "lyrics": 0,
+                "karaoke": 0,
+                "forced": 0,
+                "hearing_impaired": 0,
+                "visual_impaired": 0,
+                "clean_effects": 0,
+                "attached_pic": 0,
+                "timed_thumbnails": 0,
+                "non_diegetic": 0,
+                "captions": 0,
+                "descriptions": 0,
+                "metadata": 0,
+                "dependent": 0,
+                "still_image": 0,
+                "multilayer": 0
+            },
+            "tags": {
+                "language": "und",
+                "handler_name": "VideoHandler",
+                "encoder": "Lavc63.24.100 libx264"
+            }
+        }
+    ],
+    "format": {
+        "duration": "1.000000",
+        "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "encoder": "Lavf63.16.100"
+        }
+    }
+}

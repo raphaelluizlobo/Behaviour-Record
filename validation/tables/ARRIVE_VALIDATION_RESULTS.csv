@@ -1,0 +1,6 @@
+plan,rows,matched,applicable,proportion,history_entries,checks_passed,checks_total
+OF,20,654,654,1.0,64,701,701
+EPM,20,654,654,1.0,64,701,701
+NOR,40,1274,1274,1.0,104,1361,1361
+MWM,400,12434,12434,1.0,824,13241,13241
+FC,60,1894,1894,1.0,144,2021,2021
