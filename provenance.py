@@ -33,7 +33,18 @@ def tools():
     return encoder, probe
 
 
-def inspect_video(path):
+def timing_summary(timestamps, target):
+    intervals = [(b-a)*1000 for a, b in zip(timestamps, timestamps[1:])]
+    span = timestamps[-1]-timestamps[0] if timestamps else 0
+    threshold = 1500/target if target else None
+    return dict(targetFps=target, timestampCount=len(timestamps),
+                observedFps=len(intervals)/span if span > 0 else None,
+                nonpositiveIntervals=sum(v <= 0 for v in intervals),
+                maxIntervalMs=max(intervals, default=None), gapThresholdMs=threshold,
+                gaps=sum(v > threshold + 1e-6 for v in intervals) if target else None)
+
+
+def inspect_video(path, target=None):
     encoder, probe = tools()
     args = ['-v', 'error', '-protocol_whitelist', 'file,pipe', '-format_whitelist',
             'mov,matroska,webm,avi,asf', '-i', str(path)]
@@ -41,10 +52,13 @@ def inspect_video(path):
                    creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
     try:
         result = subprocess.run([probe, *args, '-select_streams', 'V:0', '-show_entries',
-                                 'stream=codec_name,width,height,avg_frame_rate,r_frame_rate,duration:format=format_name,duration',
+                                 'frame=best_effort_timestamp_time:stream=codec_name,width,height,avg_frame_rate,r_frame_rate,duration:format=format_name,duration',
                                  '-of', 'json'], **options)
         info = json.loads(result.stdout)
         video = info['streams'][0]
+        timestamps = [float(frame['best_effort_timestamp_time']) for frame in info.get('frames', [])
+                      if 'best_effort_timestamp_time' in frame]
+        video['timing'] = timing_summary(timestamps, target)
         decoded = subprocess.run([encoder, '-xerror', *args, '-map', '0:V:0', '-an',
                                   '-enc_time_base', 'demux', '-progress', 'pipe:1', '-f', 'null', '-'], **options)
         progress = dict(line.split('=', 1) for line in decoded.stdout.decode().splitlines() if '=' in line)

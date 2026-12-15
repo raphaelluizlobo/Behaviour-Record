@@ -193,9 +193,62 @@ function draw() {
   lines.forEach((line, index) => ctx.fillText(line, textX, top + padding + lineHeight * (index + 0.5), maxTextWidth));
 }
 
+let cameraReady = false;
+let monitorTimer;
+let previewFrames = 0;
+let frameRateTarget = 0;
+
+function monitorCamera() {
+  const sample = document.createElement('canvas');
+  sample.width = 64;
+  sample.height = 36;
+  const pixels = sample.getContext('2d', {willReadFrequently: true});
+  const start = performance.now();
+  let last = start;
+  let changed = start;
+  let previous;
+  let healthySince = start;
+  let frameStart = previewFrames;
+  let measured = 0;
+  const resolution = video.videoWidth + ' × ' + video.videoHeight;
+  monitorTimer = setInterval(() => {
+    const now = performance.now();
+    if (now - last >= 950) {
+      measured = (previewFrames - frameStart) * 1000 / (now - last);
+      frameStart = previewFrames;
+      last = now;
+    }
+    pixels.drawImage(canvas, 0, 0, 64, 36);
+    const data = pixels.getImageData(0, 0, 64, 36).data;
+    let sum = 0;
+    let difference = 0;
+    // Ignore the lower strip and edges where labels may be drawn.
+    for (let y = 6; y < 30; y++) {
+      for (let x = 8; x < 56; x++) {
+        const i = (64 * y + x) * 4;
+        for (let k = i; k < i + 3; k++) {
+          sum += data[k];
+          if (previous) difference += Math.abs(data[k] - previous[k]);
+        }
+      }
+    }
+    previous = data;
+    if (difference > 0) changed = now;
+    const dark = sum / (48 * 24 * 3) < 5;
+    const frozen = now - changed >= 2000;
+    if (dark || frozen || !measured) healthySince = now;
+    cameraReady = now - start >= 5000 && now - healthySince >= 1000;
+    const warning = dark ? t('darkFrame') : frozen ? t('stillFrame') : !cameraReady ? t('warming') : '';
+    const rate = measured.toFixed(1) + ' / ' + frameRateTarget + ' fps';
+    $('actual').textContent = [resolution, rate, warning].filter(Boolean).join(' · ');
+    $('actual').style.color = warning || measured < frameRateTarget * 0.9 ? '#d97706' : '';
+  }, 250);
+}
+
 function schedulePaint(generation) {
   const paint = () => {
     if (!stream || generation !== paintGeneration) return;
+    previewFrames++;
     draw();
     schedulePaint(generation);
   };
@@ -209,9 +262,12 @@ async function openCamera(deviceId) {
   cameraBusy = true;
   try {
     closeCamera();
-    const fps = $('mode').value === 'auto' ? profile(state.rows[state.selected]?.analise)[0] : Number($('mode').value);
-    const constraints = {width: {ideal: fps === 24 ? 1280 : 1920},
-      height: {ideal: fps === 24 ? 720 : 1080}, frameRate: {ideal: fps, max: fps}};
+    const mode = $('mode').value;
+    const fps = mode === 'auto' ? profile(state.rows[state.selected]?.analise)[0] : mode === '720p30' ? 30 : Number(mode);
+    frameRateTarget = fps;
+    const small = mode === '720p30' || fps === 24;
+    const constraints = {width: {ideal: small ? 1280 : 1920},
+      height: {ideal: small ? 720 : 1080}, frameRate: {ideal: fps, max: fps}};
     if (deviceId) constraints.deviceId = {exact: deviceId};
     else if (cameraLabel === 'phone') constraints.facingMode = {ideal: 'environment'};
     const which = deviceId ? {deviceId: {exact: deviceId}} : cameraLabel === 'phone' ? {facingMode: {ideal: 'environment'}} : {};
@@ -253,6 +309,7 @@ async function openCamera(deviceId) {
     $('devices').value = settings.deviceId || devices[0]?.deviceId || '';
     $('devices').hidden = devices.length < 2;
     schedulePaint(paintGeneration);
+    monitorCamera();
   } catch (error) {
     closeCamera();
     throw error;
@@ -263,6 +320,8 @@ async function openCamera(deviceId) {
 }
 
 function closeCamera() {
+  clearInterval(monitorTimer);
+  cameraReady = false;
   paintGeneration++;
   stream?.getTracks().forEach(track => track.stop());
   stream = undefined;
@@ -276,7 +335,7 @@ function closeCamera() {
 
 async function begin(job) {
   lastJob = job.id;
-  if (!stream || !canvas.captureStream || !window.MediaRecorder) {
+  if (!cameraReady || !stream || !canvas.captureStream || !window.MediaRecorder) {
     report(t('cameraUnavailable'));
     post('release', {id: job.id, client}).catch(error => report(error.message));
     return;
@@ -288,8 +347,8 @@ async function begin(job) {
     if (state.job?.id !== job.id) throw Error(t('operationFailed'));
     recordedJob = job;
     draw();
-    const fps = stream.getVideoTracks()[0].getSettings().frameRate || 30;
-    capture = canvas.captureStream(fps);
+    // Paint is already paced by video frames. Avoid a second sampling clock.
+    capture = canvas.captureStream();
     microphone?.getAudioTracks().forEach(track => capture.addTrack(track));
     const types = job.capture?.sound
       ? ['video/mp4;codecs=avc1.420034,mp4a.40.2', 'video/webm;codecs=vp8,opus', 'video/mp4', 'video/webm']
@@ -438,7 +497,7 @@ function render() {
   record.classList.toggle('recording', Boolean(job));
   record.textContent = t(job ? 'stop' : rows[selected]?.video ? 'retake' : 'start');
   if (job?.native || (!job && state.sourceDevice?.native)) record.textContent = t(job ? 'awaitClip' : 'prepareClip');
-  record.disabled = commandBusy || (job ? job.status === 'stopping' : !rows.length || !clients[source] || Boolean(pending) || liveEdits.size > 0);
+  record.disabled = commandBusy || (job ? job.status === 'stopping' : !rows.length || state.sourceDevice?.warming || (source === client && stream && !cameraReady) || !clients[source] || Boolean(pending) || liveEdits.size > 0);
   if (job?.native) record.disabled = true;
   const ownClip = job?.native && job.source === client;
   if (ownClip && !phoneMode && $('phoneRole').open) {
@@ -520,7 +579,7 @@ function heartbeat() {
   }
   const devices = stream ? Array.from($('devices').options, o => [o.value, o.textContent]) : [];
   return post('heartbeat', {client, label: phoneMode === 'native' ? 'phone' : cameraLabel,
-    native: phoneMode === 'native', ready: Boolean(stream) || phoneMode === 'native', devices,
+    native: phoneMode === 'native', targetFps: frameRateTarget, warming: Boolean(stream && !cameraReady), ready: Boolean(stream) || phoneMode === 'native', devices,
     device: $('devices').value, actual: $('actual').textContent});
 }
 

@@ -39,7 +39,7 @@ def configure(old, patch):
             result[key] = value
         elif key == 'format' and value in ('auto', *FORMATS):
             result[key] = value
-        elif key == 'mode' and value in ('auto', '24', '30', '60'):
+        elif key == 'mode' and value in ('auto', '24', '30', '60', '720p30'):
             result[key] = value
         else:
             raise ValueError('invalidCapture')

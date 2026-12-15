@@ -57,9 +57,11 @@ async function main(){
   const other=await (await fetch(debug+'/json/new?'+encodeURIComponent(url.replace('localhost','127.0.0.1')), {method:'PUT'})).json();
   const remote=await connect(other);
   await wait(remote,"state.rows.length === 24 && !$('record').disabled");
+  await wait(remote, "!$('record').disabled");
   await remote("$('record').click()");
   await wait(pc,"recorder?.state === 'recording'");
   await sleep(1400);
+  await wait(remote, "!$('record').disabled");
   await remote("$('record').click()");
   await wait(pc,'Boolean(state.rows[0].video)');
   const first=await pc('state.rows[0].video');
@@ -71,9 +73,11 @@ async function main(){
   await wait(pc,'Object.keys(state.clients).some(key=>key!==client)');
   await pc("post('source',{source:Object.keys(state.clients).find(key=>key!==client)})");
   await pc("post('select',{index:1})");
+  await wait(pc, "!$('record').disabled");
   await pc("$('record').click()");
   await wait(remote,"recorder?.state === 'recording'");
   await sleep(1400);
+  await wait(pc, "!$('record').disabled");
   await pc("$('record').click()");
   await wait(pc,'Boolean(state.rows[1].video)');
   const second=await pc('state.rows[1].video');

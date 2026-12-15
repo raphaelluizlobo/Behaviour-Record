@@ -68,6 +68,7 @@ async function main(){
   if(await remote('!state.job')) {
     await remote("$('locale').value='ja'; $('locale').dispatchEvent(new Event('change'));");
   }
+  await wait(remote, "!$('record').disabled");
   await remote("$('record').click()");
   await wait(pc,"recorder?.state === 'recording'");
   assert.equal(await pc('recordedJob.locale'),'ja');
@@ -75,6 +76,7 @@ async function main(){
   if(await remote('!state.job')) {
     await remote("$('locale').value='ja'; $('locale').dispatchEvent(new Event('change'));");
   }
+  await wait(remote, "!$('record').disabled");
   await remote("$('record').click()");
   await wait(pc,'Boolean(state.rows[0].video)');
   const first=await pc('state.rows[0].video');
@@ -86,9 +88,11 @@ async function main(){
   await wait(pc,'Object.keys(state.clients).some(key=>key!==client)');
   await pc("post('source',{source:Object.keys(state.clients).find(key=>key!==client)})");
   await pc("post('select',{index:1})"); await fetch(debug+"/json/activate/"+other.id);
+  await wait(pc, "!$('record').disabled");
   await pc("$('record').click()");
   await wait(remote,"recorder?.state === 'recording'");
   await sleep(1400);
+  await wait(pc, "!$('record').disabled");
   await pc("$('record').click()");
   await wait(pc,'Boolean(state.rows[1].video)');
   const second=await pc('state.rows[1].video');

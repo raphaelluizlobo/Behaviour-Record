@@ -73,10 +73,12 @@ async function main(){
   await wait(mobile,"state.capture.sound && $('mode').value==='24' && !cameraBusy && Boolean(stream)");
   await wait(mobile,"Math.abs(canvas.width/(video.videoWidth||1)-0.7)<0.01 && Math.abs(canvas.height/(video.videoHeight||1)-0.7)<0.01");
   const size=await mobile("[canvas.width,canvas.height]");
+  await wait(pc, "!$('record').disabled");
   await pc("$('record').click()");
   await wait(mobile,"recorder?.state==='recording' && state.job?.status==='recording'");
   await wait(pc,"$('elapsed').textContent!=='00:00'");
   await wait(mobile,"$('elapsed').textContent!=='00:00'");
+  await wait(pc, "!$('record').disabled");
   await pc("$('record').click()");
   await wait(pc,"state.rows[0].video?.endsWith('.mkv') && !state.job");
   const row=await pc("state.rows[0]");

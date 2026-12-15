@@ -6,6 +6,12 @@ Record behavioral experiments and keep each video linked to its animal, stage, d
 
 The published [0.15 archive](https://doi.org/10.5281/zenodo.25207609) remains available. Version 0.16 is unpublished. Back up the existing session before switching builds. Both Windows launchers use the same local application data directory.
 
+### Camera checks
+
+Choose 720p or 1080p at 30 fps in Mode. The browser can negotiate a fallback. Check the actual dimensions and live preview rate next to the target. Allow at least five seconds for stabilization. The recorder checks the central image four times per second. Near-black images and two seconds of identical samples block starting until the signal recovers. Static scenes can trigger this warning. During recording, warnings leave Stop available. The monitor applies to browser streams, not imported native phone clips.
+
+The JSON media.timing section reports encoded frame timestamps, observed rate, maximum interval, nonpositive intervals and gaps above 1.5 target periods when a target is available. Preview callbacks, encoded frames and sensor exposures are different measurements.
+
 ### Scientific traceability
 
 - Install FFmpeg and ffprobe before recording. Saving now probes the video and decodes its video stream before accepting a take, including in Auto mode. Allow extra processing time for long recordings. If verification fails, retain the browser download for recovery and retry. An incomplete or invalid upload cannot replace a completed take.

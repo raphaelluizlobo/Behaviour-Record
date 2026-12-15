@@ -148,7 +148,7 @@ def snapshot():
             'videoFolder': str(video_folder()), 'now': time.time(),
             'framingRequested': time.monotonic() - FRAMING['requested'] < 3,
             'previewRequested': time.monotonic() - PREVIEW['requested'] < 3,
-            'sourceDevice': {key: devices.get(key) for key in ('device','devices','actual','lensRequest','native')},
+            'sourceDevice': {key: devices.get(key) for key in ('device','devices','actual','lensRequest','native','warming')},
             'clients': {key: value['label'] for key, value in CLIENTS.items()
                         if time.monotonic() - value['seen'] < 8}}
 
@@ -492,7 +492,7 @@ class Handler(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError):
             return
         except Exception as error:
-            known = {'duplicateTrial', 'mediaReadError', 'probeRequired', 'limit', 'invalidPlan', 'planRequired', 'fileError', 'headers',
+            known = {'warming', 'duplicateTrial', 'mediaReadError', 'probeRequired', 'limit', 'invalidPlan', 'planRequired', 'fileError', 'headers',
                      'busy', 'chooseCamera', 'operationFailed', 'planChanged', 'needEncoder', 'invalidCapture',
                      'conversionFailed', 'desktopOnly', 'needTailscale', 'remoteUnavailable', 'usbDevice', 'usbTools',
                      'internetHelper', 'internetUnavailable'}
@@ -512,7 +512,8 @@ class Handler(BaseHTTPRequestHandler):
                     choices = [(d[0][:256], d[1][:160]) for d in devices[:32] if isinstance(d, list)
                                and len(d) == 2 and all(isinstance(s, str) for s in d)]
                     details.update(label=str(body['label'])[:100], seen=time.monotonic(), devices=choices,
-                                   native=body.get('native') is True,
+                                   native=body.get('native') is True, warming=body.get('warming') is True,
+                                   targetFps=body.get('targetFps') if body.get('targetFps') in (24, 30, 60) else None,
                                    device=str(body.get('device', ''))[:256], actual=str(body.get('actual', ''))[:100])
                     selected = CLIENTS.get(STATE['source'])
                     if not JOB and (not selected or time.monotonic() - selected['seen'] >= 8):
@@ -566,6 +567,8 @@ class Handler(BaseHTTPRequestHandler):
                     raise ValueError('planRequired')
                 if STATE['source'] not in snapshot()['clients']:
                     raise ValueError('chooseCamera')
+                if CLIENTS[STATE['source']].get('warming'):
+                    raise ValueError('warming')
                 native = CLIENTS[STATE['source']].get('native', False)
                 provenance.tools()
                 index = STATE['selected']
@@ -574,7 +577,8 @@ class Handler(BaseHTTPRequestHandler):
                 locale = body.get('locale', 'en')
                 device = CLIENTS[STATE['source']]
                 camera = dict(model=dict(device.get('devices', [])).get(device.get('device')),
-                              mode=device.get('actual'), source=device.get('label'))
+                              mode=device.get('actual'), source=device.get('label'),
+                              targetFps=None if native else device.get('targetFps'))
                 JOB = {'camera': camera, 'id': secrets.token_hex(8), 'source': STATE['source'], 'index': index,
                        'capture': dict(STATE['capture']), 'folder': str(video_folder()),
                        'locale': locale if locale in LOCALES else 'en',
@@ -735,7 +739,7 @@ class Handler(BaseHTTPRequestHandler):
             elif settings['format'] != 'auto' or settings['sharpness']:
                 media_output.convert(temporary, converted, fmt, settings)
                 ready = converted
-            metadata = provenance.inspect_video(ready)
+            metadata = provenance.inspect_video(ready, job.get('camera', {}).get('targetFps'))
             with LOCK:
                 if not JOB or JOB['id'] != job_id:
                     if any(row.get('takeId') == job_id for row in STATE['rows']):

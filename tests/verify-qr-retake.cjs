@@ -93,6 +93,7 @@ async function main(){
   if(await remote('!state.job')) {
     await remote("$('locale').value='ar'; $('locale').dispatchEvent(new Event('change'));");
   }
+  await wait(remote, "!$('record').disabled");
   await remote("$('record').click()");
   await wait(pc,"recorder?.state === 'recording'");
   assert.equal(await pc('recordedJob.locale'),'ar');
@@ -101,6 +102,7 @@ async function main(){
   if(await remote('!state.job')) {
     await remote("$('locale').value='ja'; $('locale').dispatchEvent(new Event('change'));");
   }
+  await wait(remote, "!$('record').disabled");
   await remote("$('record').click()");
   await wait(pc,'Boolean(state.rows[0].video)');
   const first=await pc('state.rows[0].video');
@@ -114,19 +116,23 @@ async function main(){
   assert.ok(await pc("$('previousTrial').disabled"));
   await pc("$('next').click()");
   await wait(pc,'state.selected === 1'); await fetch(debug+"/json/activate/"+other.id);
+  await wait(pc, "!$('record').disabled");
   await pc("$('record').click()");
   await wait(remote,"recorder?.state === 'recording'");
   await sleep(1400);
+  await wait(pc, "!$('record').disabled");
   await pc("$('record').click()");
   await wait(pc,'Boolean(state.rows[1].video)');
   const second=await pc('state.rows[1].video');
   await pc("$('previousTrial').click()");
   await wait(pc,'state.selected===0');
   assert.equal(await pc("$('record').textContent"),'Record trial again');
+  await wait(pc, "!$('record').disabled");
   await pc("$('record').click()");
   await wait(remote,"recorder?.state==='recording'");
   assert.equal(await pc("$('previousTrial').disabled && $('restartPlan').disabled"),true);
   await sleep(1450);
+  await wait(pc, "!$('record').disabled");
   await pc("$('record').click()");
   await wait(pc,'state.rows[0].previousVideos?.length===1');
   assert.equal(await pc('state.rows[0].previousVideos[0]'),first);
